@@ -78,11 +78,11 @@ const RECOVERY = [
 // ---------- Meals (no-cook or air-fryer only) ----------
 const MEALS = [
   {id:'m1',slot:'Breakfast',n:'Protein Yoghurt Bowl',how:'No cook',
-    d:'0% Greek yoghurt, granola, berries, drizzle of honey.',
+    d:'0% Greek yoghurt, granola, drizzle of honey.',
     p:'300 g yoghurt + 40 g granola · ≈480 kcal / 38P',r:'250 g yoghurt + 30 g granola · ≈400 kcal / 32P'},
   {id:'m2',slot:'Breakfast',n:'Overnight Oats',how:'No cook · prep the night before',
-    d:'Oats, yoghurt, milk, berries. Make 3 jars at once.',
-    p:'70 g oats, 200 g yoghurt, 200 ml milk, 80 g berries · ≈520 kcal / 36P',r:'60 g oats, 170 g yoghurt, 150 ml milk, 60 g berries · ≈410 kcal / 30P'},
+    d:'Oats, yoghurt, milk, a little honey. Make 3 jars at once.',
+    p:'70 g oats, 200 g yoghurt, 200 ml milk, 1 tsp honey · ≈500 kcal / 36P',r:'60 g oats, 170 g yoghurt, 150 ml milk, 1 tsp honey · ≈420 kcal / 30P'},
   {id:'m3',slot:'Lunch',n:'M&S Chicken Salad Wraps',how:'No cook',
     d:'Wholemeal wraps, ready-cooked M&S chicken, light mayo, crunchy salad.',
     p:'2 wraps + 150 g chicken + 1 tbsp light mayo + salad · ≈540 kcal / 56P',r:'2 wraps + 125 g chicken + 1 tbsp light mayo + salad · ≈500 kcal / 49P'},
@@ -112,9 +112,9 @@ const MEALS = [
   {id:'m8',slot:'Snack',n:'Chicken Bites & Cheese Pot',how:'No cook',
     d:'Cooked chicken pieces, cubed reduced-fat cheese, cherry tomatoes, cucumber.',
     p:'120 g chicken + 30 g cheese + veg · ≈280 kcal / 45P',r:'100 g chicken + 30 g cheese + veg · ≈245 kcal / 39P'},
-  {id:'m9',slot:'Snack',n:'Greek Yoghurt & Berries Pot',how:'No cook',
-    d:'0% Greek yoghurt, berries, a little honey.',
-    p:'200 g yoghurt + 80 g berries + 1 tsp honey · ≈180 kcal / 21P',r:'150 g yoghurt + 60 g berries + 1 tsp honey · ≈135 kcal / 16P'}
+  {id:'m9',slot:'Snack',n:'Greek Yoghurt & Granola Pot',how:'No cook',
+    d:'0% Greek yoghurt, a scoop of granola, a little honey.',
+    p:'200 g yoghurt + 25 g granola + 1 tsp honey · ≈250 kcal / 23P',r:'150 g yoghurt + 20 g granola + 1 tsp honey · ≈200 kcal / 17P'}
 ];
 
 const TREATS = [
@@ -136,7 +136,6 @@ const SHOP = [
     ]},
     {c:'Fresh',items:[
       {id:'ms4',n:'Cherry tomatoes & cucumber',buy:'2 + 2',p:'Free portion',r:'Free portion'},
-      {id:'ms5',n:'Mixed berries',buy:'2 punnets',p:'80 g',r:'80 g'}
     ]},
     {c:'Planned treats',items:[
       {id:'ms6',n:'Salt & vinegar crisps (standard bags)',buy:'3 bags',p:'1 bag, 2–3×/week',r:'1 bag, 2–3×/week'}
@@ -173,7 +172,6 @@ const SHOP = [
       {id:'a5',n:'Porridge oats (1 kg)',buy:'1 bag',p:'70 g',r:'60 g'},
       {id:'a6',n:'Lower-sugar granola',buy:'1 bag',p:'40 g',r:'30 g'},
       {id:'a7',n:'Honey',buy:'1 jar',p:'1 tsp',r:'1 tsp'},
-      {id:'a8',n:'Frozen mixed berries (500 g)',buy:'2 bags',p:'80 g',r:'60 g'},
       {id:'a9',n:'Semi-skimmed milk',buy:'2 L',p:'200 ml',r:'150 ml'},
       {id:'a10',n:'Fajita seasoning & salsa',buy:'1 + 1',p:'—',r:'—'}
     ]}
