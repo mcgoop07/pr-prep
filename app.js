@@ -8,14 +8,15 @@ const $ = s => document.querySelector(s);
 const DEF = () => ({user:'paul', tab:'today', foodTab:'meals',
   gym:{}, sel:{}, checks:{}, rec:{}, sets:{}, w:{}, prep:{}, shop:{},
   stock:{creatine:588, whey:30, pre:30, omega:180},
-  times:{creatine:'08:00', omega:'13:00', pre:'17:30', whey:'19:30'},
+  times:{creatine:'08:00', omega:'13:00', pre:'17:30', whey:'19:15'},
   dose:{paul:2, ryan:2}, notif:false,
-  plan:['m5','m6','m7','m10','m5'], cooked:{}, wlog:{}});
+  plan:['m5','m6','m7','m10','m5'], cooked:{}, wlog:{}, coach:{},
+  sched:{wake:'07:00', dinner:'20:30', bed:'22:30', shopDay:0}});
 function load() {
   const d = DEF();
   try {
     const o = JSON.parse(localStorage.getItem(KEY)) || {};
-    for (const k in d) if (o[k] !== undefined) d[k] = (typeof d[k] === 'object' && !Array.isArray(d[k]) && ['stock','times','dose'].includes(k)) ? Object.assign(d[k], o[k]) : o[k];
+    for (const k in d) if (o[k] !== undefined) d[k] = (typeof d[k] === 'object' && !Array.isArray(d[k]) && ['stock','times','dose','sched'].includes(k)) ? Object.assign(d[k], o[k]) : o[k];
   } catch (e) {}
   return d;
 }
@@ -113,16 +114,69 @@ function tick() {
 }
 setInterval(tick, 250);
 
+// ---------- Coach: strict daily orders ----------
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const fromMin = n => { n = ((n % 1440) + 1440) % 1440; return pad(Math.floor(n / 60)) + ':' + pad(n % 60); };
+const addM = (t, n) => fromMin(toMin(t) + n);
+const nowM = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const mealById = id => MEALS.find(m => m.id === id);
+function dinnerId() {
+  const c = nest(S.coach, D());
+  if (!c.dinnerId) { const i = S.plan.findIndex((_, k) => !S.cooked[k]); c.dinnerId = S.plan[i < 0 ? 0 : i]; c.dinnerIdx = i < 0 ? 0 : i; save(); }
+  return c.dinnerId;
+}
+function coachItems(u) {
+  const g = going(u), T = S.times, P = S.sched, k = u === 'paul' ? 'p' : 'r', di = Math.round(parse(D()) / 864e5);
+  const eat = id => `${mealById(id).n} — ${mealById(id)[k]}`;
+  const L = [], add = (id, t, title, what, o = {}) => L.push(Object.assign({id, t, title, what}, o));
+  add('water', P.wake, 'Wake up. Water first', '500 ml water before coffee or food.');
+  add('bfast', T.creatine, 'Breakfast. No skipping', eat(['m1', 'm2'][di % 2]));
+  add('creatine', T.creatine, 'Creatine', doseText('creatine', u) + ' with breakfast.', {supp:'creatine'});
+  add('snackam', addM(T.omega, -120), 'Mid-morning snack', eat('m9'));
+  add('lunch', T.omega, 'Lunch. Eat all of it', eat(['m3', 'm4'][di % 2]));
+  add('omega', T.omega, 'Omega-3', doseText('omega', u) + ' with lunch (needs the fat).', {supp:'omega'});
+  add('water2', addM(T.omega, 150), 'Water check', 'You should be at 1.5 L by now. Finish 2.5–3 L before bed.');
+  add('snackpm', addM(T.omega, 200), g ? 'Pre-gym fuel' : 'Afternoon snack', g ? 'Banana + 2 rice cakes with peanut butter. This fuels the session.' : eat('m8'));
+  if (g) {
+    add('pre', T.pre, 'Pre-workout', doseText('pre', u) + ' now, 20–30 min before training.', {supp:'pre'});
+    add('gym', addM(T.pre, 25), 'Train at The Bowfield', `${getType(u)[0].toUpperCase() + getType(u).slice(1)} session. Open the Gym tab and log every set.`);
+    add('whey', T.whey, 'Whey isolate', doseText('whey', u) + ' straight after training.', {supp:'whey'});
+    add('rec', addM(T.whey, 10), 'Recovery circuit', 'Shower, steam, sauna, swim, 500 ml+ water. Tap to open.', {rec:1});
+  }
+  add('dinner', P.dinner, 'Dinner. Ryan cooks', eat(dinnerId()) + '. Clear the plate, no seconds.');
+  if (g) add('treat', addM(P.dinner, 60), 'Treat slot', 'One treat from the Food tab’s list. Then stop.', {opt:1});
+  add('steps', '21:00', 'Steps', '8,000+ today. Short? Walk now.');
+  if (S.sched.shopDay === (new Date().getDay() + 1) % 7) add('shopcheck', '18:00', 'Shopping list check', 'Shop day is tomorrow. Open Food > Shopping and know what you’re buying.');
+  add('bed', P.bed, 'Lights out', '7.5–8 hours. Phone down 30 minutes before.');
+  return L.map((x, i) => (x.i = i, x)).sort((a, b) => toMin(a.t) - toMin(b.t) || a.i - b.i);
+}
+function itemDone(i, u) {
+  if (i.supp) return isDone(i.supp, u);
+  if (i.rec) { const r = (S.rec[D()] || {})[u] || {}; return RECOVERY.every(x => r[x.id]); }
+  return !!((S.coach[D()] || {})[u] || {})[i.id];
+}
+function orderRow(i, u, nm, nextId) {
+  const done = itemDone(i, u), late = !done && !i.opt && toMin(i.t) < nm;
+  const act = i.supp ? `data-a="supp" data-v="${i.supp}" data-u="${u}"` : i.rec ? 'data-a="torec"' : `data-a="coach" data-v="${i.id}" data-u="${u}"`;
+  return `<button class="item order ${done ? 'done' : ''} ${late ? 'late' : ''} ${i.id === nextId ? 'nxt' : ''}" ${act}><span class="otime">${i.t}</span>
+    <span class="grow"><b>${i.title}</b>${i.opt ? ' <em class="tag">Optional</em>' : ''}<small>${i.what}</small></span><span class="tick"></span></button>`;
+}
+function coachSummary(u) {
+  const items = coachItems(u), nm = nowM(), req = items.filter(i => !i.opt), pend = req.filter(i => !itemDone(i, u));
+  const late = pend.filter(i => toMin(i.t) < nm), next = late[0] || pend[0];
+  return {items, nm, req, pend, late, next, done:req.length - pend.length};
+}
+
 // ---------- Reminders (best effort, only while app is open) ----------
 const fired = {};
 setInterval(() => {
   if (!S.notif || !('Notification' in window) || Notification.permission !== 'granted') return;
   const now = new Date(), hm = pad(now.getHours()) + ':' + pad(now.getMinutes()), u = S.user;
-  for (const id of activeSupps(u)) {
-    const k = D() + id + u;
-    if (S.times[id] === hm && !fired[k] && !isDone(id, u)) {
+  for (const i of coachItems(u)) {
+    const k = D() + i.id + u;
+    if (i.t === hm && !fired[k] && !itemDone(i, u)) {
       fired[k] = 1;
-      new Notification(`${SUPP[id].n} — ${NAMES[u]}`, {body:doseText(id, u) + ' · ' + SUPP[id].when, icon:'icons/icon-192.png'});
+      new Notification(`${i.title} — ${NAMES[u]}`, {body:i.what, icon:'icons/icon-192.png'});
     }
   }
 }, 20000);
@@ -132,7 +186,7 @@ const bar = (v, m) => `<div class="meter"><i style="width:${Math.min(100, 100 * 
 
 function recCard(u) {
   const d = nest(S.rec, D(), u), n = RECOVERY.filter(r => d[r.id]).length;
-  return `<section class="card glass span2"><div class="row"><h3>Bowfield recovery circuit</h3><span class="chip">${n}/${RECOVERY.length}</span></div>
+  return `<section id="recCard" class="card glass span2"><div class="row"><h3>Bowfield recovery circuit</h3><span class="chip">${n}/${RECOVERY.length}</span></div>
   ${RECOVERY.map(r => `<button class="item ${d[r.id] ? 'done' : ''}" data-a="rec" data-v="${r.id}">
     <span class="tick"></span><span class="grow"><b>${r.n}</b>${r.rec ? ' <em class="tag">Recommended for recovery & cardio boost</em>' : ''}<small>${r.d}</small></span></button>`).join('')}
   </section>`;
@@ -144,9 +198,31 @@ function suppRow(id, u) {
     <span class="tick"></span><span class="grow"><b>${SUPP[id].n}</b><small>${doseText(id, u)} · ${SUPP[id].when}</small></span><span class="time">${t}</span></button>`;
 }
 
+function shopBanner() {
+  const wd = new Date().getDay(), sd = S.sched.shopDay;
+  if (sd !== wd && sd !== (wd + 1) % 7) return '';
+  const left = SHOP.reduce((n, s) => n + s.cats.reduce((m, c) => m + c.items.filter(i => !S.shop[i.id]).length, 0), 0);
+  return `<section class="card alert span2"><b>${sd === wd ? 'SHOP TODAY' : 'SHOP TOMORROW'}</b><span>${sd === wd ? 'Tesco, M&S and Aldi. No excuses.' : 'Plan your route tonight: Tesco, M&S and Aldi.'} ${left} items still on the list.</span><button class="btn" data-a="tosh">Open shopping list</button></section>`;
+}
+function nextCard(cs, u) {
+  if (!cs.next) return `<section class="card glass span2 hero on"><div class="grow"><div class="eyebrow">Coach</div><h2>All done. Good.</h2><p>${NAMES[u]}, every order is complete today. Sleep well.</p></div></section>`;
+  const n = cs.next, diff = toMin(n.t) - cs.nm;
+  const when = diff < 0 ? `OVERDUE by ${-diff >= 60 ? Math.floor(-diff / 60) + 'h ' + (-diff % 60) + 'm' : -diff + ' min'}. Do it now.` : diff === 0 ? 'NOW.' : `In ${diff >= 60 ? Math.floor(diff / 60) + 'h ' + (diff % 60) + 'm' : diff + ' min'}.`;
+  return `<section class="card glass span2 coach ${diff < 0 ? 'late' : ''}"><div class="eyebrow">${NAMES[u]} · next order · ${n.t}</div><h2>${n.title}</h2><p>${n.what}</p><div class="when">${when}</div>${cs.late.length > 1 ? `<p class="sm coral">${cs.late.length} orders overdue. Catch up.</p>` : ''}</section>`;
+}
+function settingsCard() {
+  const P = S.sched, days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  return `<section class="card glass span2"><h3>Coach settings</h3>
+    <div class="srow"><span>Wake up</span><input type="time" data-s="wake" value="${P.wake}"></div>
+    <div class="srow"><span>Dinner</span><input type="time" data-s="dinner" value="${P.dinner}"></div>
+    <div class="srow"><span>Lights out</span><input type="time" data-s="bed" value="${P.bed}"></div>
+    <div class="srow"><span>Shop day</span><select data-s="shopDay">${days.map((d, i) => `<option value="${i}" ${P.shopDay === i ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
+    <p class="sm dim">Breakfast, lunch and pre-workout times follow your Supps tab times. You’ll get a shop reminder the day before and on the day.</p></section>`;
+}
+
 function vToday() {
   const u = S.user, g = going(u), sg = suggest(u), type = getType(u), tg = TARGETS[u][g ? 'gym' : 'rest'];
-  const low = lowIds(), h = hist(u), last = h.find(x => x.date !== D());
+  const cs = coachSummary(u), low = lowIds(), h = hist(u), last = h.find(x => x.date !== D());
   const wk = h.filter(x => weekKey(x.date) === weekKey(D())).length;
   const alerts = low.length ? `<section class="card alert span2"><b>Low stock</b><span>${low.map(id => `${SUPP[id].n.replace('Impact ', '').replace('Essential ', '')} (${S.stock[id]} ${SUPP[id].unit})`).join(' · ')}</span></section>` : '';
   return `<div class="grid">
@@ -156,6 +232,8 @@ function vToday() {
     <button class="switch ${g ? 'on' : ''}" data-a="going" aria-label="Toggle gym today"><i></i></button>
   </section>
   ${alerts}
+  ${shopBanner()}
+  ${nextCard(cs, u)}
   <section class="card glass">
     <div class="eyebrow">${g ? 'Today’s session' : 'Next suggestion'}</div>
     <div class="big coral">${type[0].toUpperCase() + type.slice(1)}</div>
@@ -172,11 +250,12 @@ function vToday() {
     <div class="macros"><div><b>${tg.p}g</b><small>Protein</small></div><div><b>${tg.c}g</b><small>Carbs</small></div><div><b>${tg.f}g</b><small>Fat</small></div></div>
     <p class="sm">${g ? 'Extra carbs around training.' : 'About 60 g fewer carbs than a gym day. Prioritise M&S/Tesco/Aldi chicken over whey.'} Estimates only.</p>
   </section>
-  <section class="card glass span2"><div class="row"><h3>Today’s supplements</h3><span class="chip">${activeSupps(u).filter(id => isDone(id, u)).length}/${activeSupps(u).length}</span></div>
-    ${activeSupps(u).map(id => suppRow(id, u)).join('')}
-    ${g ? '' : '<p class="sm dim">Pre-workout &amp; whey hidden today — saves servings.</p>'}
+  <section class="card glass span2"><div class="row"><h3>Today’s orders</h3><span class="chip">${cs.done}/${cs.req.length}</span></div>
+    ${cs.items.map(i => orderRow(i, u, cs.nm, cs.next && cs.next.id)).join('')}
+    ${g ? '' : '<p class="sm dim">Rest day: no pre-workout or whey. Chicken first.</p>'}
   </section>
   ${g ? recCard(u) : ''}
+  ${settingsCard()}
   </div>`;
 }
 
@@ -312,6 +391,13 @@ document.addEventListener('click', async e => {
     case 'going': setGoing(!going()); return;
     case 'type': S.sel[S.user] = {date:D(), type:v}; if (going()) S.gym[D()][S.user].type = v; break;
     case 'supp': toggleSupp(v, u); break;
+    case 'coach': {
+      const c = nest(S.coach, D(), u); c[v] = !c[v];
+      if (v === 'dinner') { const dd = nest(S.coach, D()); const any = ['paul', 'ryan'].some(x => dd[x] && dd[x].dinner); if (dd.dinnerIdx !== undefined) S.cooked[dd.dinnerIdx] = any; }
+      break;
+    }
+    case 'torec': { const el = document.getElementById('recCard'); if (el) el.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    case 'tosh': S.tab = 'food'; S.foodTab = 'shop'; window.scrollTo(0, 0); break;
     case 'rec': { const r = nest(S.rec, D(), S.user); r[v] = !r[v]; break; }
     case 'set': {
       const arr = nest(S.sets, D(), S.user)[v] ||= [], i = +b.dataset.i;
@@ -350,6 +436,7 @@ document.addEventListener('change', e => {
     const w = nest(S.w, S.user);
     if (isNaN(v)) { delete w[t.dataset.w]; delete nest(S.wlog, D(), S.user)[t.dataset.w]; } else { w[t.dataset.w] = {kg:v, date:D()}; nest(S.wlog, D(), S.user)[t.dataset.w] = v; }
     save();
+  } else if (t.dataset.s) { S.sched[t.dataset.s] = t.dataset.s === 'shopDay' ? +t.value : (t.value || S.sched[t.dataset.s]); save(); render();
   } else if (t.dataset.t) { S.times[t.dataset.t] = t.value || S.times[t.dataset.t]; save(); }
 });
 
