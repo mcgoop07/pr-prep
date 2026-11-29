@@ -130,50 +130,50 @@ const TREATS = [
 const SHOP = [
   {store:'M&S',cats:[
     {c:'Ready-to-eat protein',items:[
-      {id:'ms1',n:'M&S cooked chicken breast slices / pieces',buy:'6 packs',p:'150–175 g per meal (≈46–54P)',r:'125–150 g (≈39–46P)'},
-      {id:'ms2',n:'M&S chicken bites / mini fillets',buy:'2 packs',p:'120 g snack (≈37P)',r:'100 g snack (≈31P)'},
-      {id:'ms7',n:'Light mayo',buy:'1 jar',p:'1 tbsp / wrap meal',r:'1 tbsp / wrap meal'}
+      {id:'ms1',for:'Lunch wraps & chicken rice bowls, snack pots (Days 1–5)',keep:'Eat in use-by order. Open packs for Days 1–3 first; freeze any pack you won\'t open by its date, on the day you buy it.',n:'M&S cooked chicken breast slices / pieces',buy:'6 packs',p:'150–175 g per meal (≈46–54P)',r:'125–150 g (≈39–46P)'},
+      {id:'ms2',for:'Chicken bites & cheese snack (Days 1–5)',keep:'Check the date; eat within 2–3 days of the use-by or freeze.',n:'M&S chicken bites / mini fillets',buy:'2 packs',p:'120 g snack (≈37P)',r:'100 g snack (≈31P)'},
+      {id:'ms7',for:'Lunch Chicken Salad Wraps (Days 1–5)',keep:'Fridge once opened. Lasts the week.',n:'Light mayo',buy:'1 jar',p:'1 tbsp / wrap meal',r:'1 tbsp / wrap meal'}
     ]},
     {c:'Fresh',items:[
-      {id:'ms4',n:'Cherry tomatoes & cucumber',buy:'2 + 2',p:'Free portion',r:'Free portion'},
+      {id:'ms4',for:'Snack pots & wrap salad (Days 1–5)',keep:'Cucumber and tomatoes keep about a week in the fridge.',n:'Cherry tomatoes & cucumber',buy:'2 + 2',p:'Free portion',r:'Free portion'},
     ]},
     {c:'Planned treats',items:[
-      {id:'ms6',n:'Salt & vinegar crisps (standard bags)',buy:'3 bags',p:'1 bag, 2–3×/week',r:'1 bag, 2–3×/week'}
+      {id:'ms6',for:'Treats, gym days only (Days 1–7)',keep:'Long date. No rush.',n:'Salt & vinegar crisps (standard bags)',buy:'3 bags',p:'1 bag, 2–3×/week',r:'1 bag, 2–3×/week'}
     ]}
   ]},
   {store:'Tesco',cats:[
     {c:'Protein',items:[
-      {id:'t1',n:'Tesco chicken breast fillets (fresh, for air fryer)',buy:'1.6 kg',p:'220 g raw / dinner (≈51P)',r:'180 g raw / dinner (≈41P)'}
+      {id:'t1',for:'Dinners: Chicken & Wedges (Day 1, Day 5), Fajita Tray (Day 3), Tikka Bowl (Day 4)',keep:'Fresh: cook Day 1 portion within a day or two. Freeze the Day 3–5 portions on the day you buy, then defrost in the fridge overnight.',n:'Tesco chicken breast fillets (fresh, for air fryer)',buy:'1.6 kg',p:'220 g raw / dinner (≈51P)',r:'180 g raw / dinner (≈41P)'}
     ]},
     {c:'Dairy',items:[
-      {id:'t3',n:'0% Greek-style yoghurt (1 kg)',buy:'3 tubs',p:'250–300 g',r:'200–250 g'},
-      {id:'t5',n:'Reduced-fat grated cheese',buy:'1 bag',p:'30 g',r:'30 g'}
+      {id:'t3',for:'Breakfast bowl, overnight oats, mid-morning snack (Days 1–7)',keep:'Keep in the fridge, check the date. Third tub can go in last.',n:'0% Greek-style yoghurt (1 kg)',buy:'3 tubs',p:'250–300 g',r:'200–250 g'},
+      {id:'t5',for:'Fajita Tray (Day 3) + chicken cheese snack (Days 1–5)',keep:'Fresh. Seal the bag after opening.',n:'Reduced-fat grated cheese',buy:'1 bag',p:'30 g',r:'30 g'}
     ]},
     {c:'Carbs & wraps',items:[
-      {id:'t6',n:'Microwave rice pouches',buy:'6 pouches',p:'1 pouch',r:'1 pouch'},
-      {id:'t7',n:'Wholemeal wraps (8 pack)',buy:'2 packs',p:'2 wraps / meal',r:'2 wraps / meal'},
-      {id:'t8',n:'Burger buns (wholemeal)',buy:'1 pack',p:'1 bun',r:'1 bun'},
+      {id:'t6',for:'Chicken & Rice Bowl lunches + Tikka Bowl (Day 4)',keep:'Long date. No rush.',n:'Microwave rice pouches',buy:'6 pouches',p:'1 pouch',r:'1 pouch'},
+      {id:'t7',for:'Lunch wraps (Days 1–5) + Fajita Tray (Day 3)',keep:'Use Days 1–3 first, freeze the 2nd pack until you need it.',n:'Wholemeal wraps (8 pack)',buy:'2 packs',p:'2 wraps / meal',r:'2 wraps / meal'},
+      {id:'t8',for:'Beef Burgers (Day 2)',keep:'Freeze spare buns on the day you buy.',n:'Burger buns (wholemeal)',buy:'1 pack',p:'1 bun',r:'1 bun'},
     ]},
     {c:'Planned treats',items:[
-      {id:'t12',n:'Tikka paste',buy:'1 jar',p:'—',r:'—'},
-      {id:'t10',n:'Minstrels, M&Ms, Wispa Bites',buy:'1 small bag each',p:'1 treat, 2–3×/week',r:'1 treat, 2–3×/week'},
-      {id:'t11',n:'Walkers Thai Sweet Chilli Sensations',buy:'Multipack',p:'1 bag',r:'1 bag'}
+      {id:'t12',for:'Tikka Bowl (Day 4)',keep:'Keep in the fridge once opened.',n:'Tikka paste',buy:'1 jar',p:'—',r:'—'},
+      {id:'t10',for:'Gym-day treats (Days 1–7)',keep:'Long date. No rush.',n:'Minstrels, M&Ms, Wispa Bites',buy:'1 small bag each',p:'1 treat, 2–3×/week',r:'1 treat, 2–3×/week'},
+      {id:'t11',for:'Treats, 1 bag at a time (Days 1–7)',keep:'Long date. No rush.',n:'Walkers Thai Sweet Chilli Sensations',buy:'Multipack',p:'1 bag',r:'1 bag'}
     ]}
   ]},
   {store:'Aldi',cats:[
     {c:'Frozen (air fryer & microwave)',items:[
-      {id:'a1',n:'Potato wedges',buy:'1 kg',p:'300 g',r:'250 g'},
-      {id:'a2',n:'Sweet potato fries',buy:'1 kg',p:'200 g',r:'150 g'},
-      {id:'a3',n:'Peppers & onions mix',buy:'1 bag',p:'150 g',r:'150 g'},
-      {id:'a4',n:'Broccoli florets',buy:'1 bag',p:'150 g',r:'150 g'}
+      {id:'a1',for:'Chicken & Wedges (Day 1, Day 5)',keep:'Frozen. Straight into the air fryer.',n:'Potato wedges',buy:'1 kg',p:'300 g',r:'250 g'},
+      {id:'a2',for:'Beef Burgers & Fries (Day 2)',keep:'Frozen. Straight into the air fryer.',n:'Sweet potato fries',buy:'1 kg',p:'200 g',r:'150 g'},
+      {id:'a3',for:'Fajita Tray (Day 3)',keep:'Frozen. Straight into the air fryer.',n:'Peppers & onions mix',buy:'1 bag',p:'150 g',r:'150 g'},
+      {id:'a4',for:'Sides with Chicken & Wedges (Day 1, Day 5)',keep:'Frozen. Straight into the microwave.',n:'Broccoli florets',buy:'1 bag',p:'150 g',r:'150 g'}
     ]},
     {c:'Pantry & fresh',items:[
-      {id:'a11',n:'5% fat beef burgers (or 5% beef mince)',buy:'About 400 g',p:'200 g, 2 burgers (≈42P)',r:'170 g (≈36P)'},
-      {id:'a5',n:'Porridge oats (1 kg)',buy:'1 bag',p:'70 g',r:'60 g'},
-      {id:'a6',n:'Lower-sugar granola',buy:'1 bag',p:'40 g',r:'30 g'},
-      {id:'a7',n:'Honey',buy:'1 jar',p:'1 tsp',r:'1 tsp'},
-      {id:'a9',n:'Semi-skimmed milk',buy:'2 L',p:'200 ml',r:'150 ml'},
-      {id:'a10',n:'Fajita seasoning & salsa',buy:'1 + 1',p:'—',r:'—'}
+      {id:'a11',for:'Beef Burgers (Day 2)',keep:'Fresh: cook within 1–2 days, or freeze on the day you buy and defrost overnight in the fridge.',n:'5% fat beef burgers (or 5% beef mince)',buy:'About 400 g',p:'200 g, 2 burgers (≈42P)',r:'170 g (≈36P)'},
+      {id:'a5',for:'Overnight oats breakfasts (every other day)',keep:'Long date. No rush.',n:'Porridge oats (1 kg)',buy:'1 bag',p:'70 g',r:'60 g'},
+      {id:'a6',for:'Yoghurt bowl breakfasts + mid-morning snack (Days 1–7)',keep:'Long date once sealed.',n:'Lower-sugar granola',buy:'1 bag',p:'40 g',r:'30 g'},
+      {id:'a7',for:'Breakfast bowl, oats, snack pots (Days 1–7)',keep:'Long date. No rush.',n:'Honey',buy:'1 jar',p:'1 tsp',r:'1 tsp'},
+      {id:'a9',for:'Overnight oats (every other day)',keep:'Check the date. Usually good for about a week, freeze a bottle if short.',n:'Semi-skimmed milk',buy:'2 L',p:'200 ml',r:'150 ml'},
+      {id:'a10',for:'Fajita Tray (Day 3)',keep:'Salsa: fridge once opened.',n:'Fajita seasoning & salsa',buy:'1 + 1',p:'—',r:'—'}
     ]}
   ]}
 ];

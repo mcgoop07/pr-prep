@@ -298,6 +298,12 @@ function planCard() {
   <p class="sm dim">Sunday shortcut: marinate the tikka chicken and shape the burger patties in one go, then store them in the fridge. Shopping list is sized for these five nights.</p></section>`;
 }
 
+function shopKey() {
+  const wk = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], sd = S.sched.shopDay;
+  return `<section class="card glass"><div class="eyebrow">Day key (shop day: ${wk[sd]})</div><p class="sm">${[1, 2, 3, 4, 5, 6, 7].map(n => `<b>Day ${n}</b> = ${wk[(sd + n) % 7]}`).join(' · ')}</p>
+  <p class="sm dim">Dinner nights run in order on Days 1–5 (see Ryan’s plan). Eat fresh items first and freeze anything you won’t reach before its date.</p></section>`;
+}
+
 function vFood() {
   const ft = S.foodTab;
   const tabs = `<div class="seg full">${[['meals', 'Meals'], ['shop', 'Shopping'], ['treats', 'Treats']].map(([k, l]) => `<button class="${ft === k ? 'on' : ''}" data-a="foodtab" data-v="${k}">${l}</button>`).join('')}</div>`;
@@ -314,9 +320,9 @@ function vFood() {
       `<h3 class="store">Dinner · Ryan cooks</h3>${planCard()}<p class="sm dim">Same meal for both of you. Cook one batch, then plate by the weights below (cooked weights ≈ 75% of raw for chicken).</p>` + din.map(card).join('') +
       `<button class="btn ghost" data-a="resetprep">Reset week</button>`;
   } else if (ft === 'shop') {
-    body = SHOP.map(s => `<h3 class="store">${s.store}</h3>` + s.cats.map(c => `<section class="card glass"><div class="eyebrow">${c.c}</div>` +
+    body = shopKey() + SHOP.map(s => `<h3 class="store">${s.store}</h3>` + s.cats.map(c => `<section class="card glass"><div class="eyebrow">${c.c}</div>` +
       c.items.map(i => `<button class="item ${S.shop[i.id] ? 'done' : ''}" data-a="shop" data-v="${i.id}"><span class="tick"></span>
-        <span class="grow"><b>${i.n}</b> <em class="tag">${i.buy}</em><small>Paul: ${i.p}<br>Ryan: ${i.r}</small></span></button>`).join('') + `</section>`).join('')).join('') +
+        <span class="grow"><b>${i.n}</b> <em class="tag">${i.buy}</em><small>Paul: ${i.p}<br>Ryan: ${i.r}</small>${i.for ? `<small class="use"><b>Used for:</b> ${i.for}<br><b>Dates:</b> ${i.keep}</small>` : ''}</span></button>`).join('') + `</section>`).join('')).join('') +
       `<button class="btn ghost" data-a="resetshop">Clear ticks</button>`;
   } else {
     body = `<section class="card glass"><div class="eyebrow">Planned treats</div><p class="sm">Pick one, 2–3× a week, ideally on a gym day after training. Fits inside your calories — no guilt.</p>` +

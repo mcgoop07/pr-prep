@@ -112,3 +112,4 @@ details[open] summary{margin-bottom:6px}.hrow{display:flex;justify-content:space
 .coach p{color:var(--txt);opacity:.9}.when{margin-top:12px;font-size:20px;font-weight:800;color:var(--coral)}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);margin-top:6px}
 .srow input,.srow select{height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--txt);padding:0 12px;font-size:16px;-webkit-user-select:text;user-select:text}
+.use{margin-top:6px;color:var(--coral2);line-height:1.35}.use b{color:var(--txt)}
