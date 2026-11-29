@@ -8,15 +8,16 @@ const $ = s => document.querySelector(s);
 const DEF = () => ({user:'paul', tab:'today', foodTab:'meals',
   gym:{}, sel:{}, checks:{}, rec:{}, sets:{}, w:{}, prep:{}, shop:{},
   stock:{creatine:588, whey:30, pre:30, omega:180},
-  times:{creatine:'08:00', omega:'13:00', pre:'17:30', whey:'19:15'},
+  times:{creatine:'08:00', omega:'13:00', pre:'19:05', whey:'20:30'},
   dose:{paul:2, ryan:2}, notif:false,
   plan:['m5','m6','m7','m10','m5'], cooked:{}, wlog:{}, coach:{},
-  sched:{wake:'07:00', dinner:'20:30', bed:'22:30', shopDay:0}});
+  sched:{wake:'07:00', gym:'19:30', dinner:'20:30', bed:'22:30', shopDay:0}});
 function load() {
   const d = DEF();
   try {
     const o = JSON.parse(localStorage.getItem(KEY)) || {};
     for (const k in d) if (o[k] !== undefined) d[k] = (typeof d[k] === 'object' && !Array.isArray(d[k]) && ['stock','times','dose','sched'].includes(k)) ? Object.assign(d[k], o[k]) : o[k];
+    if (!(o.sched && o.sched.gym)) { d.times.pre = '19:05'; d.times.whey = '20:30'; }
   } catch (e) {}
   return d;
 }
@@ -136,15 +137,17 @@ function coachItems(u) {
   add('lunch', T.omega, 'Lunch. Eat all of it', eat(['m3', 'm4'][di % 2]));
   add('omega', T.omega, 'Omega-3', doseText('omega', u) + ' with lunch (needs the fat).', {supp:'omega'});
   add('water2', addM(T.omega, 150), 'Water check', 'You should be at 1.5 L by now. Finish 2.5–3 L before bed.');
-  add('snackpm', addM(T.omega, 200), g ? 'Pre-gym fuel' : 'Afternoon snack', g ? 'Banana + 2 rice cakes with peanut butter. This fuels the session.' : eat('m8'));
+  if (g) add('snackpm', addM(T.pre, -95), 'Pre-gym meal. Fuel the session', eat(['m4', 'm3'][di % 2]));
+  else add('snackpm', addM(T.omega, 200), 'Afternoon snack', eat('m8'));
   if (g) {
     add('pre', T.pre, 'Pre-workout', doseText('pre', u) + ' now, 20–30 min before training.', {supp:'pre'});
     add('gym', addM(T.pre, 25), 'Train at The Bowfield', `${getType(u)[0].toUpperCase() + getType(u).slice(1)} session. Open the Gym tab and log every set.`);
     add('whey', T.whey, 'Whey isolate', doseText('whey', u) + ' straight after training.', {supp:'whey'});
     add('rec', addM(T.whey, 10), 'Recovery circuit', 'Shower, steam, sauna, swim, 500 ml+ water. Tap to open.', {rec:1});
   }
-  add('dinner', P.dinner, 'Dinner. Ryan cooks', eat(dinnerId()) + '. Clear the plate, no seconds.');
-  if (g) add('treat', addM(P.dinner, 60), 'Treat slot', 'One treat from the Food tab’s list. Then stop.', {opt:1});
+  add('dinner', g && toMin(P.dinner) < toMin(T.whey) + 85 ? addM(T.whey, 85) : P.dinner, 'Dinner. Ryan cooks', eat(dinnerId()) + '. Clear the plate, no seconds.');
+  const tt = addM(P.dinner, 60 + Math.max(0, toMin(T.whey) + 85 - toMin(P.dinner)));
+  if (g && toMin(tt) < toMin(P.bed) && toMin(tt) > toMin(P.dinner)) add('treat', tt, 'Treat slot', 'One treat from the Food tab’s list. Then stop.', {opt:1});
   add('steps', '21:00', 'Steps', '8,000+ today. Short? Walk now.');
   if (S.sched.shopDay === (new Date().getDay() + 1) % 7) add('shopcheck', '18:00', 'Shopping list check', 'Shop day is tomorrow. Open Food > Shopping and know what you’re buying.');
   add('bed', P.bed, 'Lights out', '7.5–8 hours. Phone down 30 minutes before.');
@@ -214,7 +217,8 @@ function settingsCard() {
   const P = S.sched, days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   return `<section class="card glass span2"><h3>Coach settings</h3>
     <div class="srow"><span>Wake up</span><input type="time" data-s="wake" value="${P.wake}"></div>
-    <div class="srow"><span>Dinner</span><input type="time" data-s="dinner" value="${P.dinner}"></div>
+    <div class="srow"><span>Gym start</span><input type="time" data-s="gym" value="${P.gym}"></div>
+    <div class="srow"><span>Dinner (rest days)</span><input type="time" data-s="dinner" value="${P.dinner}"></div>
     <div class="srow"><span>Lights out</span><input type="time" data-s="bed" value="${P.bed}"></div>
     <div class="srow"><span>Shop day</span><select data-s="shopDay">${days.map((d, i) => `<option value="${i}" ${P.shopDay === i ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
     <p class="sm dim">Breakfast, lunch and pre-workout times follow your Supps tab times. You’ll get a shop reminder the day before and on the day.</p></section>`;
@@ -436,7 +440,9 @@ document.addEventListener('change', e => {
     const w = nest(S.w, S.user);
     if (isNaN(v)) { delete w[t.dataset.w]; delete nest(S.wlog, D(), S.user)[t.dataset.w]; } else { w[t.dataset.w] = {kg:v, date:D()}; nest(S.wlog, D(), S.user)[t.dataset.w] = v; }
     save();
-  } else if (t.dataset.s) { S.sched[t.dataset.s] = t.dataset.s === 'shopDay' ? +t.value : (t.value || S.sched[t.dataset.s]); save(); render();
+  } else if (t.dataset.s) { S.sched[t.dataset.s] = t.dataset.s === 'shopDay' ? +t.value : (t.value || S.sched[t.dataset.s]);
+    if (t.dataset.s === 'gym' && t.value) { S.times.pre = addM(t.value, -25); S.times.whey = addM(t.value, 60); }
+    save(); render();
   } else if (t.dataset.t) { S.times[t.dataset.t] = t.value || S.times[t.dataset.t]; save(); }
 });
 
