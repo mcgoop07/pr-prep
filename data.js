@@ -78,14 +78,14 @@ const RECOVERY = [
 // ---------- Meals (no-cook or air-fryer only) ----------
 const MEALS = [
   {id:'m1',slot:'Breakfast',n:'Protein Yoghurt Bowl',how:'No cook',
-    d:'0% Greek yoghurt, granola, berries, drizzle of peanut butter.',
+    d:'0% Greek yoghurt, granola, berries, drizzle of honey.',
     p:'300 g yoghurt + 40 g granola · ≈480 kcal / 38P',r:'250 g yoghurt + 30 g granola · ≈400 kcal / 32P'},
   {id:'m2',slot:'Breakfast',n:'Overnight Oats',how:'No cook · prep the night before',
-    d:'Oats, yoghurt, milk, banana. Make 3 jars at once.',
-    p:'70 g oats, 200 g yoghurt, 200 ml milk, banana · ≈570 kcal / 37P',r:'60 g oats, 170 g yoghurt, 150 ml milk · ≈400 kcal / 30P'},
-  {id:'m3',slot:'Lunch',n:'M&S Chicken Houmous Wraps',how:'No cook',
-    d:'Wholemeal wraps, ready-cooked M&S chicken, houmous, salad.',
-    p:'2 wraps + 150 g chicken + 40 g houmous · ≈640 kcal / 59P',r:'2 wraps + 125 g chicken + 30 g houmous · ≈565 kcal / 51P'},
+    d:'Oats, yoghurt, milk, berries. Make 3 jars at once.',
+    p:'70 g oats, 200 g yoghurt, 200 ml milk, 80 g berries · ≈520 kcal / 36P',r:'60 g oats, 170 g yoghurt, 150 ml milk, 60 g berries · ≈410 kcal / 30P'},
+  {id:'m3',slot:'Lunch',n:'M&S Chicken Salad Wraps',how:'No cook',
+    d:'Wholemeal wraps, ready-cooked M&S chicken, light mayo, crunchy salad.',
+    p:'2 wraps + 150 g chicken + 1 tbsp light mayo + salad · ≈540 kcal / 56P',r:'2 wraps + 125 g chicken + 1 tbsp light mayo + salad · ≈500 kcal / 49P'},
   {id:'m4',slot:'Lunch',n:'Chicken & Rice Bowl',how:'Microwave pouch',
     d:'Microwave rice, ready-cooked chicken, frozen veg (microwaved), sweet chilli.',
     p:'1 pouch + 175 g chicken · ≈680 kcal / 62P',r:'1 pouch + 150 g chicken · ≈600 kcal / 54P'},
@@ -109,12 +109,12 @@ const MEALS = [
     batch:'Cook for two: 400 g diced raw chicken, 2 tbsp tikka paste + 3 tbsp yoghurt, 2 rice pouches',
     steps:['Marinate the chicken in tikka paste and yoghurt for 10 min (or the morning before).','Air fryer 200°C for 12–14 min, shaking once.','Microwave rice 2 min. Dip: yoghurt, mint, lemon.'],
     p:'220 g raw chicken + 1 full rice pouch + salad · ≈690 kcal / 60P',r:'180 g raw chicken + ¾ rice pouch + salad · ≈580 kcal / 50P'},
-  {id:'m8',slot:'Snack',n:'Chicken Bites & Houmous Pot',how:'No cook',
-    d:'Cooked chicken pieces, houmous, cherry tomatoes, cucumber.',
-    p:'120 g chicken + 40 g houmous · ≈330 kcal / 40P',r:'100 g chicken + 30 g houmous · ≈265 kcal / 33P'},
-  {id:'m9',slot:'Snack',n:'Cottage Cheese & Crackers',how:'No cook',
-    d:'Cottage cheese, rice cakes or crackers, cherry tomatoes.',
-    p:'200 g cottage cheese + 3 rice cakes · ≈290 kcal / 26P',r:'150 g cottage cheese + 2 rice cakes · ≈215 kcal / 20P'}
+  {id:'m8',slot:'Snack',n:'Chicken Bites & Cheese Pot',how:'No cook',
+    d:'Cooked chicken pieces, cubed reduced-fat cheese, cherry tomatoes, cucumber.',
+    p:'120 g chicken + 30 g cheese + veg · ≈280 kcal / 45P',r:'100 g chicken + 30 g cheese + veg · ≈245 kcal / 39P'},
+  {id:'m9',slot:'Snack',n:'Greek Yoghurt & Berries Pot',how:'No cook',
+    d:'0% Greek yoghurt, berries, a little honey.',
+    p:'200 g yoghurt + 80 g berries + 1 tsp honey · ≈180 kcal / 21P',r:'150 g yoghurt + 60 g berries + 1 tsp honey · ≈135 kcal / 16P'}
 ];
 
 const TREATS = [
@@ -131,10 +131,10 @@ const SHOP = [
   {store:'M&S',cats:[
     {c:'Ready-to-eat protein',items:[
       {id:'ms1',n:'M&S cooked chicken breast slices / pieces',buy:'6 packs',p:'150–175 g per meal (≈46–54P)',r:'125–150 g (≈39–46P)'},
-      {id:'ms2',n:'M&S chicken bites / mini fillets',buy:'2 packs',p:'120 g snack (≈37P)',r:'100 g snack (≈31P)'}
+      {id:'ms2',n:'M&S chicken bites / mini fillets',buy:'2 packs',p:'120 g snack (≈37P)',r:'100 g snack (≈31P)'},
+      {id:'ms7',n:'Light mayo',buy:'1 jar',p:'1 tbsp / wrap meal',r:'1 tbsp / wrap meal'}
     ]},
-    {c:'Fresh & dips',items:[
-      {id:'ms3',n:'Houmous',buy:'2 tubs',p:'40 g / serving',r:'30 g / serving'},
+    {c:'Fresh',items:[
       {id:'ms4',n:'Cherry tomatoes & cucumber',buy:'2 + 2',p:'Free portion',r:'Free portion'},
       {id:'ms5',n:'Mixed berries',buy:'2 punnets',p:'80 g',r:'80 g'}
     ]},
@@ -147,15 +147,13 @@ const SHOP = [
       {id:'t1',n:'Tesco chicken breast fillets (fresh, for air fryer)',buy:'1.6 kg',p:'220 g raw / dinner (≈51P)',r:'180 g raw / dinner (≈41P)'}
     ]},
     {c:'Dairy',items:[
-      {id:'t3',n:'0% Greek-style yoghurt (1 kg)',buy:'2 tubs',p:'250–300 g',r:'200–250 g'},
-      {id:'t4',n:'Cottage cheese (300 g)',buy:'2 tubs',p:'200 g',r:'150 g'},
+      {id:'t3',n:'0% Greek-style yoghurt (1 kg)',buy:'3 tubs',p:'250–300 g',r:'200–250 g'},
       {id:'t5',n:'Reduced-fat grated cheese',buy:'1 bag',p:'30 g',r:'30 g'}
     ]},
     {c:'Carbs & wraps',items:[
       {id:'t6',n:'Microwave rice pouches',buy:'6 pouches',p:'1 pouch',r:'1 pouch'},
       {id:'t7',n:'Wholemeal wraps (8 pack)',buy:'2 packs',p:'2 wraps / meal',r:'2 wraps / meal'},
       {id:'t8',n:'Burger buns (wholemeal)',buy:'1 pack',p:'1 bun',r:'1 bun'},
-      {id:'t9',n:'Rice cakes',buy:'1 pack',p:'3 per snack',r:'2 per snack'}
     ]},
     {c:'Planned treats',items:[
       {id:'t12',n:'Tikka paste',buy:'1 jar',p:'—',r:'—'},
@@ -174,8 +172,8 @@ const SHOP = [
       {id:'a11',n:'5% fat beef burgers (or 5% beef mince)',buy:'About 400 g',p:'200 g, 2 burgers (≈42P)',r:'170 g (≈36P)'},
       {id:'a5',n:'Porridge oats (1 kg)',buy:'1 bag',p:'70 g',r:'60 g'},
       {id:'a6',n:'Lower-sugar granola',buy:'1 bag',p:'40 g',r:'30 g'},
-      {id:'a7',n:'Peanut butter',buy:'1 jar',p:'1 tbsp',r:'1 tbsp'},
-      {id:'a8',n:'Bananas',buy:'1 bunch',p:'1 / day',r:'1 / day'},
+      {id:'a7',n:'Honey',buy:'1 jar',p:'1 tsp',r:'1 tsp'},
+      {id:'a8',n:'Frozen mixed berries (500 g)',buy:'2 bags',p:'80 g',r:'60 g'},
       {id:'a9',n:'Semi-skimmed milk',buy:'2 L',p:'200 ml',r:'150 ml'},
       {id:'a10',n:'Fajita seasoning & salsa',buy:'1 + 1',p:'—',r:'—'}
     ]}
