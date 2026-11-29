@@ -27,19 +27,22 @@ const LIB = {
   plank:{n:'Plank',s:3,r:'40 sec',rest:45,t:'Ribs down, glutes tight',nw:1},
   vac:{n:'Stomach Vacuum',s:3,r:'20 sec',rest:30,t:'Exhale fully, pull navel in — waist-friendly',nw:1},
   cabc:{n:'Cable Crunch (moderate load)',s:3,r:'12–15',rest:45,t:'Keep it light-moderate; heavy weighted obliques can thicken the waist'},
+  run5:{n:'5 km Run (cardio first)',s:1,r:'5 km',rest:0,t:'Easy conversational pace. Finish it, then go to the weights.',nw:1},
+  wk3:{n:'3 km Walk/Run (cardio first)',s:1,r:'3 km',rest:0,t:'Easy pace. Try 2 min jog, 1 min walk. Keep your legs fresh.',nw:1},
+  warm:{n:'10 min Easy Cardio Warm-up',s:1,r:'10 min',rest:0,t:'Easy jog or bike only. Save your legs and glutes for the weights.',nw:1},
   walk:{n:'Incline Treadmill Walk (finisher)',s:1,r:'10 min',rest:0,t:'Zone 2 — conditioning + fat loss',nw:1}
 };
 
 const PLANS = {
   paul:{
-    upper:['incdb','bench','fly','lat','row','lat_r','curl','ham','pushd','cabc'],
-    lower:['legp','rdl','lunge','legc','calf','plank','vac','walk'],
-    both:['incdb','lat','legp','rdl','fly','lat_r','curl','pushd','plank','walk']
+    upper:['wk3','incdb','bench','fly','lat','row','lat_r','curl','ham','pushd','cabc'],
+    lower:['wk3','legp','rdl','lunge','legc','calf','plank','vac'],
+    both:['wk3','incdb','lat','legp','rdl','fly','lat_r','curl','pushd','plank']
   },
   ryan:{
-    upper:['lat','ohp','incdb','row','lat_r','face','curl','pushd','plank'],
-    lower:['hip','rdl','bulg','legp','pull','abd','kick','legc','plank','walk'],
-    both:['hip','rdl','lat','ohp','bulg','curl','pushd','kick','lat_r','plank']
+    upper:['run5','lat','ohp','incdb','row','lat_r','face','curl','pushd','plank'],
+    lower:['warm','hip','rdl','bulg','legp','pull','abd','kick','legc','plank'],
+    both:['warm','hip','rdl','lat','ohp','bulg','curl','pushd','kick','lat_r','plank']
   }
 };
 
