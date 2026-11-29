@@ -10,7 +10,7 @@ const DEF = () => ({user:'paul', tab:'today', foodTab:'meals',
   stock:{creatine:588, whey:30, pre:30, omega:180},
   times:{creatine:'08:00', omega:'13:00', pre:'17:30', whey:'19:30'},
   dose:{paul:2, ryan:2}, notif:false,
-  plan:['m5','m6','m7','m10','m5'], cooked:{}});
+  plan:['m5','m6','m7','m10','m5'], cooked:{}, wlog:{}});
 function load() {
   const d = DEF();
   try {
@@ -269,9 +269,33 @@ function vSupps() {
     <p class="sm dim">Data lives on this phone only. Use this to move it to another device.</p></section></div>`;
 }
 
+function vHist() {
+  const u = S.user, h = hist(u), cnt = {upper:0, lower:0, both:0};
+  h.forEach(x => cnt[x.type] = (cnt[x.type] || 0) + 1);
+  const month = D().slice(0, 7), pr = {};
+  const add = (id, kg, date) => { if (!pr[id] || kg > pr[id].kg) pr[id] = {kg, date}; };
+  for (const d in S.wlog) if (S.wlog[d][u]) for (const id in S.wlog[d][u]) add(id, S.wlog[d][u][id], d);
+  for (const id in (S.w[u] || {})) add(id, S.w[u][id].kg, S.w[u][id].date);
+  const prs = Object.keys(pr).filter(id => LIB[id]).sort((a, b) => pr[b].kg - pr[a].kg).slice(0, 8);
+  const sess = h.map(x => {
+    const sets = (S.sets[x.date] || {})[u] || {}, wl = (S.wlog[x.date] || {})[u] || {};
+    const ids = Object.keys(sets).filter(id => LIB[id] && sets[id].some(Boolean));
+    const n = ids.reduce((a, id) => a + sets[id].filter(Boolean).length, 0);
+    const rec = Object.values((S.rec[x.date] || {})[u] || {}).filter(Boolean).length;
+    return `<details class="card glass"><summary><div class="grow"><b>${pretty(x.date)}</b><small>${n} sets · recovery ${rec}/${RECOVERY.length}</small></div><span class="chip">${x.type[0].toUpperCase() + x.type.slice(1)}</span></summary>
+      ${ids.length ? ids.map(id => `<div class="hrow"><span>${LIB[id].n}</span><b>${sets[id].filter(Boolean).length}/${LIB[id].s}${wl[id] ? ' · ' + wl[id] + ' kg' : ''}</b></div>`).join('') : '<p class="sm dim">No sets logged for this session.</p>'}
+    </details>`;
+  }).join('');
+  return `<div class="stack"><div class="grid">
+    <section class="card glass"><div class="eyebrow">Total sessions</div><div class="big">${h.length}</div><p class="sm">${h.filter(x => x.date.startsWith(month)).length} this month</p></section>
+    <section class="card glass"><div class="eyebrow">By type</div><p class="sm" style="margin-top:6px">Upper ${cnt.upper}<br>Lower ${cnt.lower}<br>Both ${cnt.both}</p></section></div>
+    ${prs.length ? `<section class="card glass"><div class="row"><h3>Heaviest logged</h3><span class="chip">${NAMES[u]}</span></div>${prs.map(id => `<div class="hrow"><span>${LIB[id].n}<small>${pretty(pr[id].date)}</small></span><b>${pr[id].kg} kg</b></div>`).join('')}</section>` : ''}
+    <h3 class="store">Sessions</h3>${sess || '<section class="card glass"><p class="sm">No sessions yet. Toggle “Going to The Bowfield” on the Today tab to start your history.</p></section>'}</div>`;
+}
+
 function render() {
   $('#date').textContent = pretty(D());
-  $('#view').innerHTML = ({today:vToday, gym:vGym, food:vFood, supps:vSupps})[S.tab]();
+  $('#view').innerHTML = ({today:vToday, gym:vGym, food:vFood, supps:vSupps, hist:vHist})[S.tab]();
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === S.tab));
   document.querySelectorAll('#userSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === S.user));
 }
@@ -324,7 +348,7 @@ document.addEventListener('change', e => {
   if (t.dataset.w) {
     const v = parseFloat(t.value);
     const w = nest(S.w, S.user);
-    if (isNaN(v)) delete w[t.dataset.w]; else w[t.dataset.w] = {kg:v, date:D()};
+    if (isNaN(v)) { delete w[t.dataset.w]; delete nest(S.wlog, D(), S.user)[t.dataset.w]; } else { w[t.dataset.w] = {kg:v, date:D()}; nest(S.wlog, D(), S.user)[t.dataset.w] = v; }
     save();
   } else if (t.dataset.t) { S.times[t.dataset.t] = t.value || S.times[t.dataset.t]; save(); }
 });

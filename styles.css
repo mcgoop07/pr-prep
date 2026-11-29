@@ -100,3 +100,6 @@ main{max-width:560px;margin:0 auto;padding:6px 16px calc(var(--sab) + 170px)}
 .rest-bar i{display:block;height:100%;background:#fff;width:100%}
 .rest button{min-height:44px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.14);font-weight:700}
 .steps{margin:8px 0 0;padding-left:20px;font-size:13px;color:var(--dim)}.steps li{margin:3px 0}
+summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;min-height:44px}summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:6px}.hrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.hrow span{min-width:0}.hrow b{white-space:nowrap}
+.nav button{font-size:10.5px}

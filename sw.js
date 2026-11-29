@@ -1,4 +1,4 @@
-const CACHE = 'prprep-v1';
+const CACHE = 'prprep-v2';
 const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
