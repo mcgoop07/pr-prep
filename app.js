@@ -137,7 +137,7 @@ function coachItems(u) {
   add('lunch', T.omega, 'Lunch. Eat all of it', eat(['m3', 'm4'][di % 2]));
   add('omega', T.omega, 'Omega-3', doseText('omega', u) + ' with lunch (needs the fat).', {supp:'omega'});
   add('water2', addM(T.omega, 150), 'Water check', 'You should be at 1.5 L by now. Finish 2.5–3 L before bed.');
-  if (g) add('snackpm', addM(T.pre, -95), 'Pre-gym meal. Fuel the session', eat(['m4', 'm3'][di % 2]));
+  if (g) add('dinner', addM(T.pre, -95), 'Dinner. Eat before the gym', eat(dinnerId()) + '. This is your dinner today. Clear the plate.');
   else add('snackpm', addM(T.omega, 200), 'Afternoon snack', eat('m8'));
   if (g) {
     add('pre', T.pre, 'Pre-workout', doseText('pre', u) + ' now, 20–30 min before training.', {supp:'pre'});
@@ -145,9 +145,8 @@ function coachItems(u) {
     add('whey', T.whey, 'Whey isolate', doseText('whey', u) + ' straight after training.', {supp:'whey'});
     add('rec', addM(T.whey, 10), 'Recovery circuit', 'Shower, steam, sauna, swim, 500 ml+ water. Tap to open.', {rec:1});
   }
-  add('dinner', g && toMin(P.dinner) < toMin(T.whey) + 85 ? addM(T.whey, 85) : P.dinner, 'Dinner. Ryan cooks', eat(dinnerId()) + '. Clear the plate, no seconds.');
-  const tt = addM(P.dinner, 60 + Math.max(0, toMin(T.whey) + 85 - toMin(P.dinner)));
-  if (g && toMin(tt) < toMin(P.bed) && toMin(tt) > toMin(P.dinner)) add('treat', tt, 'Treat slot', 'One treat from the Food tab’s list. Then stop.', {opt:1});
+  if (!g) add('dinner', P.dinner, 'Dinner. Ryan cooks', eat(dinnerId()) + '. Clear the plate, no seconds.');
+  if (g) add('treat', addM(T.whey, 80), 'Treat slot', 'One treat from the Food tab’s list. Then stop.', {opt:1});
   add('steps', '21:00', 'Steps', '8,000+ today. Short? Walk now.');
   if (S.sched.shopDay === (new Date().getDay() + 1) % 7) add('shopcheck', '18:00', 'Shopping list check', 'Shop day is tomorrow. Open Food > Shopping and know what you’re buying.');
   add('bed', P.bed, 'Lights out', '7.5–8 hours. Phone down 30 minutes before.');
