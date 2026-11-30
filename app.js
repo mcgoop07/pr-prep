@@ -204,7 +204,7 @@ function shopBanner() {
   const wd = new Date().getDay(), sd = S.sched.shopDay;
   if (sd !== wd && sd !== (wd + 1) % 7) return '';
   const left = SHOP.reduce((n, s) => n + s.cats.reduce((m, c) => m + c.items.filter(i => !S.shop[i.id]).length, 0), 0);
-  return `<section class="card alert span2"><b>${sd === wd ? 'SHOP TODAY' : 'SHOP TOMORROW'}</b><span>${sd === wd ? 'Tesco, M&S and Aldi. No excuses.' : 'Plan your route tonight: Tesco, M&S and Aldi.'} ${left} items still on the list.</span><button class="btn" data-a="tosh">Open shopping list</button></section>`;
+  return `<section class="card alert span2"><b>${sd === wd ? 'SHOP TODAY' : 'SHOP TOMORROW'}</b><span>${sd === wd ? 'Tesco and M&S. No excuses.' : 'Plan your route tonight: Tesco and M&S.'} ${left} items still on the list.</span><button class="btn" data-a="tosh">Open shopping list</button></section>`;
 }
 function nextCard(cs, u) {
   if (!cs.next) return `<section class="card glass span2 hero on"><div class="grow"><div class="eyebrow">Coach</div><h2>All done. Good.</h2><p>${NAMES[u]}, every order is complete today. Sleep well.</p></div></section>`;
@@ -251,7 +251,7 @@ function vToday() {
   <section class="card glass span2">
     <div class="row"><h3>${g ? 'Gym day' : 'Rest day'} guidance</h3><span class="chip">${tg.kcal} kcal</span></div>
     <div class="macros"><div><b>${tg.p}g</b><small>Protein</small></div><div><b>${tg.c}g</b><small>Carbs</small></div><div><b>${tg.f}g</b><small>Fat</small></div></div>
-    <p class="sm">${g ? 'Extra carbs around training.' : 'About 60 g fewer carbs than a gym day. Prioritise M&S/Tesco/Aldi chicken over whey.'} Estimates only.</p>
+    <p class="sm">${g ? 'Extra carbs around training.' : 'About 60 g fewer carbs than a gym day. Prioritise M&S/Tesco chicken over whey.'} Estimates only.</p>
   </section>
   <section class="card glass span2"><div class="row"><h3>Today’s orders</h3><span class="chip">${cs.done}/${cs.req.length}</span></div>
     ${cs.items.map(i => orderRow(i, u, cs.nm, cs.next && cs.next.id)).join('')}
