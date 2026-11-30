@@ -313,7 +313,7 @@ function vFood() {
     <button class="card glass meal ${S.prep[m.id] ? 'done' : ''}" data-a="prep" data-v="${m.id}">
       <div class="row"><span class="tag">${m.slot}</span><span class="tick"></span></div>
       <b>${m.n}</b><small>${m.how}</small><p class="sm">${m.d}</p>
-      ${m.batch ? `<p class="sm coral">${m.batch}</p><ol class="steps">${m.steps.map(s => `<li>${s}</li>`).join('')}</ol>` : ''}
+      ${m.batch ? `<p class="sm coral">${m.batch}</p>` : ''}${m.steps ? `<p class="sm"><b>How to make it</b></p><ol class="steps">${m.steps.map(s => `<li>${s}</li>`).join('')}</ol>` : ''}
       <div class="split"><div><em>Paul’s plate</em>${m.p}</div><div><em>Ryan’s plate</em>${m.r}</div></div></button>`;
     const day = MEALS.filter(m => m.slot !== 'Dinner'), din = MEALS.filter(m => m.slot === 'Dinner');
     body = `<h3 class="store">At work · zero cook</h3><p class="sm dim">Breakfast, lunch and snacks: nothing to cook, grab and go. Tick when prepped or packed.</p>` + day.map(card).join('') +

@@ -93,9 +93,13 @@ const MEALS = [
     p:'70 g oats, 200 ml semi-skimmed milk, 1 scoop whey, 100 g yoghurt, 15 g milk choc chips, 1 tsp honey · ≈610 kcal / 49P',r:'60 g oats, 150 ml semi-skimmed milk, 1 scoop whey, 100 g yoghurt, 10 g milk choc chips, 1 tsp honey · ≈520 kcal / 46P'},
   {id:'m3',slot:'Lunch',n:'M&S Chicken Salad Wraps',how:'Nothing to cook · eat cold at work',
     d:'Wholemeal wraps, M&S Plain Roasted Chicken Breast Slices, Hellmann’s Light Mayonnaise, cherry tomatoes and cucumber. Build in the morning or the night before.',
+    batch:'Make: 5 min, no cooking',
+    steps:['Lay the wrap flat and spread 1 tbsp Hellmann’s Light Mayonnaise.','Add the chicken slices, sliced cucumber and halved cherry tomatoes.','Roll tight, wrap in cling film or foil, and put it in a bag with an ice pack.'],
     p:'2 wraps + 150 g chicken (just under 1 pack) + 1 tbsp light mayo + salad · ≈540 kcal / 56P',r:'2 wraps + 125 g chicken + 1 tbsp light mayo + salad · ≈500 kcal / 49P'},
   {id:'m4',slot:'Lunch',n:'Chicken Salad Sandwich',how:'Nothing to cook · eat cold at work',
     d:'Wholemeal bread, M&S Plain Roasted Chicken Breast Slices, Hellmann’s Light Mayonnaise, cucumber and tomato.',
+    batch:'Make: 5 min, no cooking',
+    steps:['Spread 1 tbsp light mayo on the bread.','Layer the chicken slices, cucumber and tomato.','Close, wrap in cling film or foil, bag with an ice pack.'],
     p:'3 slices bread + 150 g chicken + 1 tbsp light mayo + salad · ≈550 kcal / 58P',r:'2 slices bread + 125 g chicken + 1 tbsp light mayo + salad · ≈420 kcal / 47P'},
   {id:'m5',slot:'Dinner',n:'Air-Fryer Chicken & Wedges',how:'Air fryer only (+ microwave for broccoli)',
     d:'Seasoned chicken strips with McCain Lightly Spiced Wedges and broccoli.',
@@ -103,10 +107,10 @@ const MEALS = [
     steps:['Air fryer 200°C. Wedges straight from frozen, 12 min, shake halfway. Tip out and keep warm.','Halve the chicken breasts lengthways, spray with cooking spray, 1 tsp Tesco Chicken Seasoning per breast (smoked paprika, garlic, onion). Air fry 200°C, 12–14 min until 75°C inside.','Wedges back in for the last 3 min. Broccoli in the microwave 3–4 min.','Sauce on the side: 1 tbsp ketchup or BBQ sauce, or Hellmann’s Light mayo mixed with a pinch of paprika.'],
     p:'220 g raw chicken (≈165 g cooked) + 300 g wedges + 150 g broccoli · ≈650 kcal / 58P',r:'180 g raw chicken (≈135 g cooked) + 250 g wedges + 150 g broccoli · ≈560 kcal / 48P'},
   {id:'m6',slot:'Dinner',n:'Air-Fryer Beef Burgers & Sweet Potato Fries',how:'Air fryer only',
-    d:'M&S 5% fat beef patties, Tesco Sweet Potato Oven Chips, wholemeal bun, salad.',
-    batch:'Cook for two: 390 g M&S British Beef Mince 5% Fat (shaped into 4 patties), 350 g Tesco Sweet Potato Oven Chips, 2 buns',
-    steps:['Shape 4 patties (Paul’s 2 are 100 g each, Ryan’s 2 are 85 g). Salt, pepper, ½ tsp garlic powder. If M&S has 5% burgers in store, use those instead.','Sweet potato fries 200°C, 12–14 min from frozen (shake once). Add the patties for the last 10–12 min, flip once, until no pink.','Toast the buns for the last 2 min.','Sauce: 1 tbsp ketchup and 1 tbsp Hellmann’s Light mayo mixed.'],
-    p:'200 g beef (2 patties) + bun + 200 g fries + salad · ≈710 kcal / 52P',r:'170 g beef (2 patties) + bun + 150 g fries + salad · ≈605 kcal / 45P'},
+    d:'M&S Grill Beef Burgers 3% Fat, Tesco Sweet Potato Oven Chips, wholemeal bun, salad.',
+    batch:'Cook for two: 2 packs M&S Grill 2 Beef Burgers 3% Fat (4 burgers), 350 g Tesco Sweet Potato Oven Chips, 2 buns',
+    steps:['Air fryer 200°C. Sweet potato fries from frozen for 4 min first.','Add the burgers (3% fat is lean, so no oil needed). Cook 10–12 min, flip halfway, until no pink and 75°C inside. Don’t overcook or they go dry.','Shake the fries once. Toast the buns for the last 2 min.','Paul: 2 burgers. Ryan: 1½ (cut one in half). Check the pack weight.','Sauce: 1 tbsp ketchup and 1 tbsp Hellmann’s Light mayo mixed.'],
+    p:'1 pack (2 burgers, ≈225 g) + bun + 200 g fries + salad · ≈700 kcal / 58P',r:'1½ burgers (≈170 g) + bun + 150 g fries + salad · ≈580 kcal / 46P'},
   {id:'m7',slot:'Dinner',n:'Air-Fryer Chicken Fajita Tray',how:'Air fryer only',
     d:'Chicken strips with frozen peppers & onions, Schwartz Fajita Seasoning, wraps, light cheese, salsa.',
     batch:'Cook for two: 370 g raw chicken strips, 300 g frozen peppers & onions, 4 wraps',
@@ -119,9 +123,13 @@ const MEALS = [
     p:'220 g raw chicken + 1 full rice pouch (250 g) + salad · ≈690 kcal / 60P',r:'180 g raw chicken + ¾ rice pouch + salad · ≈580 kcal / 50P'},
   {id:'m8',slot:'Snack',n:'Chicken Slices & Cheese Pot',how:'Nothing to cook · eat cold at work',
     d:'M&S Plain Roasted Chicken Breast Slices, cubed reduced-fat cheese, cherry tomatoes, cucumber sticks.',
+    batch:'Make: 3 min, no cooking',
+    steps:['Cube the cheese. Cut cucumber into sticks, halve the tomatoes.','Put the chicken slices, cheese and veg in a pot with a lid.','Ice pack in the bag.'],
     p:'120 g chicken + 30 g cheese + veg · ≈280 kcal / 45P',r:'100 g chicken + 30 g cheese + veg · ≈245 kcal / 39P'},
   {id:'m9',slot:'Snack',n:'Greek Yoghurt & Granola Pot',how:'Nothing to cook · eat cold at work',
     d:'Tesco 0% Fat Greek Style Yogurt, a scoop of granola, a little honey.',
+    batch:'Make: 2 min, no cooking',
+    steps:['Spoon the yoghurt into a pot and stir in 1 tsp honey.','Put the granola in a small bag and add it at work so it stays crunchy.'],
     p:'200 g yoghurt + 25 g granola + 1 tsp honey · ≈250 kcal / 23P',r:'150 g yoghurt + 20 g granola + 1 tsp honey · ≈200 kcal / 17P'}
 ];
 
@@ -140,8 +148,8 @@ const SHOP = [
     {c:'Ready-to-eat chicken',items:[
       {id:'ms1',for:'Lunch wraps/sandwiches (Days 1–5) and rest-day chicken snack pots',keep:'Eat in use-by order. Freeze packs for Days 4–5 on the day you buy if the pack says suitable for freezing.',n:'M&S Plain Roasted Chicken Breast Slices 160 g (plain, no sugary glaze)',buy:'12 packs (≈2 kg)',p:'150 g lunch · 120 g snack',r:'125 g lunch · 100 g snack'}
     ]},
-    {c:'Beef',items:[
-      {id:'ms3',for:'Beef Burgers (Day 2)',keep:'Fresh: cook within 1–2 days or freeze on the day you buy. Defrost overnight in the fridge. If M&S has 5% burgers, buy those instead.',n:'M&S British Beef Mince 5% Fat (500 g) — shape into burgers',buy:'1 pack',p:'200 g (≈42P)',r:'170 g (≈36P)'}
+    {c:'Beef burgers',items:[
+      {id:'ms3',for:'Beef Burgers (Day 2)',keep:'Fresh: cook within 1–2 days or freeze on the day you buy, defrost overnight in the fridge.',n:'M&S Grill 2 Beef Burgers 3% Fat',buy:'2 packs (4 burgers)',p:'1 pack (2 burgers)',r:'1½ burgers'}
     ]},
     {c:'Salad',items:[
       {id:'ms4',for:'Lunch wraps/sandwiches and snack pots (Days 1–5)',keep:'Cucumber and tomatoes keep about a week in the fridge.',n:'Cherry tomatoes + cucumber',buy:'2 + 2',p:'Free portion',r:'Free portion'}
