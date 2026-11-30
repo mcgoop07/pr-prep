@@ -11,12 +11,13 @@ const DEF = () => ({user:'paul', tab:'today', foodTab:'meals',
   times:{creatine:'08:00', omega:'13:00', pre:'19:05', whey:'20:30'},
   dose:{paul:2, ryan:2}, notif:false,
   plan:['m5','m6','m7','m10','m5'], cooked:{}, wlog:{}, coach:{},
-  sched:{wake:'07:00', gym:'19:30', dinner:'20:30', bed:'22:30', shopDay:0}});
+  sched:{wake:'07:00', gym:'19:30', dinner:'20:30', bed:'22:30', shopDay:1, start:'2026-12-01'}});
 function load() {
   const d = DEF();
   try {
     const o = JSON.parse(localStorage.getItem(KEY)) || {};
     for (const k in d) if (o[k] !== undefined) d[k] = (typeof d[k] === 'object' && !Array.isArray(d[k]) && ['stock','times','dose','sched'].includes(k)) ? Object.assign(d[k], o[k]) : o[k];
+    if (!(o.sched && o.sched.start)) d.sched.shopDay = 1;
     if (!(o.sched && o.sched.gym)) { d.times.pre = '19:05'; d.times.whey = '20:30'; }
   } catch (e) {}
   return d;
@@ -126,6 +127,7 @@ function dinnerId() {
   if (!c.dinnerId) { const i = S.plan.findIndex((_, k) => !S.cooked[k]); c.dinnerId = S.plan[i < 0 ? 0 : i]; c.dinnerIdx = i < 0 ? 0 : i; save(); }
   return c.dinnerId;
 }
+const dayMeals = ds => { const di = Math.round(parse(ds) / 864e5); return {b:mealById(['m1', 'm2'][di % 2]), l:mealById(['m3', 'm4'][di % 2]), s:mealById('m9')}; };
 function coachItems(u) {
   const g = going(u), T = S.times, P = S.sched, k = u === 'paul' ? 'p' : 'r', di = Math.round(parse(D()) / 864e5);
   const eat = id => `${mealById(id).n} — ${mealById(id)[k]}`;
@@ -148,6 +150,8 @@ function coachItems(u) {
   if (!g) add('dinner', P.dinner, 'Dinner. Ryan cooks', eat(dinnerId()) + '. Clear the plate, no seconds.');
   if (g) add('treat', addM(T.whey, 80), 'Treat slot', 'One treat from the Food tab’s list. Then stop.', {opt:1});
   add('steps', '21:00', 'Steps', '8,000+ today. Short? Walk now.');
+  { const tm = new Date(); tm.setDate(tm.getDate() + 1); const dm = dayMeals(fmt(tm));
+    add('prep', g ? addM(T.whey, 70) : addM(P.dinner, 15), 'Prep tomorrow (5 min)', `Make: ${dm.b.n}. Pack: ${dm.l.n} + ${dm.s.n}. Steps are in the Food tab.`); }
   if (S.sched.shopDay === (new Date().getDay() + 1) % 7) add('shopcheck', '18:00', 'Shopping list check', 'Shop day is tomorrow. Open Food > Shopping and know what you’re buying.');
   add('bed', P.bed, 'Lights out', '7.5–8 hours. Phone down 30 minutes before.');
   return L.map((x, i) => (x.i = i, x)).sort((a, b) => toMin(a.t) - toMin(b.t) || a.i - b.i);
@@ -215,6 +219,7 @@ function nextCard(cs, u) {
 function settingsCard() {
   const P = S.sched, days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   return `<section class="card glass span2"><h3>Coach settings</h3>
+    <div class="srow"><span>Plan starts</span><input type="date" data-s="start" value="${P.start}"></div>
     <div class="srow"><span>Wake up</span><input type="time" data-s="wake" value="${P.wake}"></div>
     <div class="srow"><span>Gym start</span><input type="time" data-s="gym" value="${P.gym}"></div>
     <div class="srow"><span>Dinner (rest days)</span><input type="time" data-s="dinner" value="${P.dinner}"></div>
@@ -223,7 +228,24 @@ function settingsCard() {
     <p class="sm dim">Breakfast, lunch and pre-workout times follow your Supps tab times. You’ll get a shop reminder the day before and on the day.</p></section>`;
 }
 
+function vPre() {
+  const u = S.user, k = u === 'paul' ? 'p' : 'r', days = diffDays(D(), S.sched.start), dm = dayMeals(S.sched.start);
+  const left = SHOP.reduce((n, s) => n + s.cats.reduce((m, c) => m + c.items.filter(i => !S.shop[i.id]).length, 0), 0);
+  const meal = m => `<div class="item static"><span class="grow"><b>${m.slot}: ${m.n}</b><small>${m[k]}</small><ol class="steps">${(m.steps || []).map(x => `<li>${x}</li>`).join('')}</ol></span></div>`;
+  return `<div class="grid">
+  <section class="card glass coach span2"><div class="eyebrow">${NAMES[u]} · PR & Prep starts ${pretty(S.sched.start)}</div><h2>${days === 1 ? 'Starts tomorrow' : 'Starts in ' + days + ' days'}</h2>
+    <p>${days === 1 ? 'Today: food shop. Tonight: freeze, portion and prep.' : 'Get the shopping done and get ready.'}</p></section>
+  <section class="card alert span2"><b>${left ? 'SHOP: ' + left + ' ITEMS LEFT' : 'SHOP DONE'}</b><span>Tesco and M&S. Tick items as they go in the trolley.</span><button class="btn" data-a="tosh">Open shopping list</button></section>
+  <section class="card glass span2"><h3>When you get home</h3>
+    <div class="item static"><span class="grow"><b>Freeze</b><small>Tesco chicken: 3 bags for Day 3, 4 and 5 (370 g, 400 g, 400 g). Spare buns, half the bread loaf, and any M&S chicken packs for Days 4–5 if the pack says freezable.</small></span></div>
+    <div class="item static"><span class="grow"><b>Fridge</b><small>Day 1 chicken, burgers, yoghurt, milk, M&S chicken for Days 1–3, salad.</small></span></div></section>
+  <section class="card glass span2"><h3>Tonight: prep tomorrow</h3>${meal(dm.b)}${meal(dm.l)}${meal(dm.s)}</section>
+  <section class="card glass span2"><h3>Tomorrow’s first orders</h3><p class="sm">07:00 water, then breakfast, creatine at ${S.times.creatine}. Dinner tomorrow is Night 1: Air-Fryer Chicken &amp; Wedges, so defrost nothing — it’s fresh.</p></section>
+  ${settingsCard()}</div>`;
+}
+
 function vToday() {
+  if (D() < S.sched.start) return vPre();
   const u = S.user, g = going(u), sg = suggest(u), type = getType(u), tg = TARGETS[u][g ? 'gym' : 'rest'];
   const cs = coachSummary(u), low = lowIds(), h = hist(u), last = h.find(x => x.date !== D());
   const wk = h.filter(x => weekKey(x.date) === weekKey(D())).length;
