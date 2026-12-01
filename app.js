@@ -11,13 +11,14 @@ const DEF = () => ({user:'paul', tab:'today', foodTab:'meals',
   times:{creatine:'08:00', omega:'13:00', pre:'19:05', whey:'20:30'},
   dose:{paul:2, ryan:2}, notif:false,
   plan:['m5','m6','m7','m10','m5'], cooked:{}, wlog:{}, coach:{},
-  sched:{wake:'07:00', gym:'19:30', dinner:'20:30', bed:'22:30', shopDay:1, start:'2026-12-01'}});
+  sched:{wake:'07:00', gym:'19:30', dinner:'20:30', bed:'22:30', shopDay:2, start:'2026-12-02'}});
 function load() {
   const d = DEF();
   try {
     const o = JSON.parse(localStorage.getItem(KEY)) || {};
     for (const k in d) if (o[k] !== undefined) d[k] = (typeof d[k] === 'object' && !Array.isArray(d[k]) && ['stock','times','dose','sched'].includes(k)) ? Object.assign(d[k], o[k]) : o[k];
-    if (!(o.sched && o.sched.start)) d.sched.shopDay = 1;
+    if (!(o.sched && o.sched.start)) d.sched.shopDay = 2;
+    if (o.sched && o.sched.start === '2026-12-01') { d.sched.start = '2026-12-02'; d.sched.shopDay = 2; }
     if (!(o.sched && o.sched.gym)) { d.times.pre = '19:05'; d.times.whey = '20:30'; }
   } catch (e) {}
   return d;
