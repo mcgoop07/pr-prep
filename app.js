@@ -240,8 +240,8 @@ function vPre() {
     <p>${days === 1 ? 'Today: food shop. Tonight: freeze, portion and prep.' : 'Get the shopping done and get ready.'}</p></section>
   <section class="card alert span2"><b>${left ? 'SHOP: ' + left + ' ITEMS LEFT' : 'SHOP DONE'}</b><span>Tesco and M&S. Tick items as they go in the trolley.</span><button class="btn" data-a="tosh">Open shopping list</button></section>
   <section class="card glass span2"><h3>When you get home</h3>
-    <div class="item static"><span class="grow"><b>Freeze</b><small>Tesco chicken: 3 bags for Day 3, 4 and 5 (370 g, 400 g, 400 g). Spare buns, half the bread loaf, and any M&S chicken packs for Days 4–5 if the pack says freezable.</small></span></div>
-    <div class="item static"><span class="grow"><b>Fridge</b><small>Day 1 chicken, burgers, yoghurt, milk, M&S chicken for Days 1–3, salad.</small></span></div></section>
+    <div class="item static"><span class="grow"><b>Freeze</b><small>Tesco chicken: 3 bags for Day 3, 4 and 5 (370 g, 400 g, 400 g). Spare buns, half the bread loaf, and any sliced chicken packs for Days 4–5 if the pack says freezable.</small></span></div>
+    <div class="item static"><span class="grow"><b>Fridge</b><small>Day 1 chicken, burgers, yoghurt, milk, sliced chicken for Days 1–3, salad.</small></span></div></section>
   <section class="card glass span2"><h3>Tonight: prep tomorrow</h3>${meal(dm.b)}${meal(dm.l)}${meal(dm.s)}</section>
   <section class="card glass span2"><h3>Tomorrow’s first orders</h3><p class="sm">07:00 water, then breakfast, creatine at ${S.times.creatine}. Dinner tomorrow is Night 1: Air-Fryer Chicken &amp; Wedges, so defrost nothing — it’s fresh.</p></section>
   ${settingsCard()}</div>`;

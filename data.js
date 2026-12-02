@@ -91,13 +91,13 @@ const MEALS = [
     batch:'Make the night before (3 min): 1 jar each, fridge overnight',
     steps:['Jar: oats, semi-skimmed milk, 1 scoop Impact Whey Isolate Vanilla, 100 g Greek yoghurt.','Add ½ tsp vanilla extract, 1 tsp honey and a pinch of salt. Stir well, lid on, fridge.','Chocolate chips go on top in the morning (or stir in the night before for “cookie dough”).','Swap-ins if you want variety: ½ tsp cinnamon, 1 tsp cocoa powder, extra honey. Semi-skimmed cow’s milk is fine.'],
     p:'70 g oats, 200 ml semi-skimmed milk, 1 scoop whey, 100 g yoghurt, 15 g milk choc chips, 1 tsp honey · ≈610 kcal / 49P',r:'60 g oats, 150 ml semi-skimmed milk, 1 scoop whey, 100 g yoghurt, 10 g milk choc chips, 1 tsp honey · ≈520 kcal / 46P'},
-  {id:'m3',slot:'Lunch',n:'M&S Chicken Salad Wraps',how:'Nothing to cook · eat cold at work',
-    d:'Wholemeal wraps, M&S Plain Roasted Chicken Breast Slices, Hellmann’s Light Mayonnaise, cherry tomatoes and cucumber. Build in the morning or the night before.',
+  {id:'m3',slot:'Lunch',n:'Chicken Salad Wraps',how:'Nothing to cook · eat cold at work',
+    d:'Wholemeal wraps, Sliced Roast Chicken Breast, Hellmann’s Light Mayonnaise, cherry tomatoes and cucumber. Build in the morning or the night before.',
     batch:'Make: 5 min, no cooking',
     steps:['Tear the chicken into a bowl. Stir in 1 tbsp Hellmann’s Light mayo plus ONE flavour: 1 tsp Thai sweet chilli sauce, or 1 tsp Nando’s peri-peri sauce, or 1 tsp BBQ sauce, plus black pepper. Never plain chicken, that’s what makes it dry.','Lay the wrap flat. Add shredded lettuce, the flavoured chicken, sliced cucumber and halved cherry tomatoes.','Roll tight, wrap in cling film or foil, and put it in a bag with an ice pack.'],
     p:'2 wraps + 150 g chicken (just under 1 pack) + 1 tbsp light mayo + salad · ≈540 kcal / 56P',r:'2 wraps + 125 g chicken + 1 tbsp light mayo + salad · ≈500 kcal / 49P'},
   {id:'m4',slot:'Lunch',n:'Chicken Salad Sandwich',how:'Nothing to cook · eat cold at work',
-    d:'Wholemeal bread, M&S Plain Roasted Chicken Breast Slices, Hellmann’s Light Mayonnaise, cucumber and tomato.',
+    d:'Wholemeal bread, Sliced Roast Chicken Breast, Hellmann’s Light Mayonnaise, cucumber and tomato.',
     batch:'Make: 5 min, no cooking',
     steps:['Tear the chicken into a bowl. Stir in 1 tbsp Hellmann’s Light mayo plus ONE flavour: 1 tsp Thai sweet chilli sauce, or 1 tsp Nando’s peri-peri sauce, or 1 tsp BBQ sauce, plus black pepper.','Spread it on the bread with lettuce, cucumber and tomato.','Close, wrap in cling film or foil, bag with an ice pack.'],
     p:'3 slices bread + 150 g chicken + 1 tbsp light mayo + salad · ≈550 kcal / 58P',r:'2 slices bread + 125 g chicken + 1 tbsp light mayo + salad · ≈420 kcal / 47P'},
@@ -122,12 +122,12 @@ const MEALS = [
     steps:['Mix the paste with the water and lemon juice into a thick coating. Coat the diced chicken and leave 10 min (or the morning before, in the fridge). No yoghurt needed. Nando’s Medium Quick Marinade also works.','Air fryer 200°C, single layer, 10–12 min, shaking once. Check at 10 min and take it out at 75°C inside. Rest 3 min.','Microwave the rice 2 min, squeeze lemon into it. Spoon any juices from the chicken tray over the rice. Dip: Hellmann’s Light mayo with a little mint sauce and a squeeze of lemon juice.','Optional: 1 tsp mango chutney on the side for sweetness.'],
     p:'220 g raw chicken + 1 full rice pouch (250 g) + salad · ≈690 kcal / 60P',r:'180 g raw chicken + ¾ rice pouch + salad · ≈580 kcal / 50P'},
   {id:'m11',slot:'Lunch',n:'Quick Lunch: Protein Bar & Chicken Pack',how:'Nothing to make · open and eat at work',
-    d:'Barebells Protein Bar (Tesco), M&S Plain Roasted Chicken Breast Slices straight from the pack, 1 wholemeal wrap, cucumber sticks.',
+    d:'Barebells Protein Bar (Tesco), Sliced Roast Chicken Breast straight from the pack, 1 wholemeal wrap, cucumber sticks.',
     batch:'Make: 0 min. Just put the pack, bar and wrap in the bag with an ice pack',
-    steps:['Bag: 1 bar, 1 pack of M&S chicken slices, 1 wholemeal wrap, a few cucumber sticks or cherry tomatoes.','Put 1 tbsp Thai sweet chilli or Nando’s sauce in a tiny pot (or a sachet) to dip or drizzle so the chicken isn’t dry.','At work: roll the chicken in the wrap with the sauce, eat the bar after. Keep the chicken in the fridge or an ice-pack bag until lunch.','Paul: the whole 160 g pack. Ryan: about 125 g (leave a few slices for the snack).'],
+    steps:['Bag: 1 bar, 1 pack of sliced chicken, 1 wholemeal wrap, a few cucumber sticks or cherry tomatoes.','Put 1 tbsp Thai sweet chilli or Nando’s sauce in a tiny pot (or a sachet) to dip or drizzle so the chicken isn’t dry.','At work: roll the chicken in the wrap with the sauce, eat the bar after. Keep the chicken in the fridge or an ice-pack bag until lunch.','Paul: about 150 g. Ryan: about 125 g.'],
     p:'1 Barebells bar + 150 g chicken + 1 wrap + cucumber · ≈520 kcal / 60P (estimate)',r:'1 Barebells bar + 125 g chicken + 1 wrap + cucumber · ≈480 kcal / 53P (estimate)'},
   {id:'m8',slot:'Snack',n:'Chicken Slices & Cheese Pot',how:'Nothing to cook · eat cold at work',
-    d:'M&S Plain Roasted Chicken Breast Slices, cubed reduced-fat cheese, cherry tomatoes, cucumber sticks.',
+    d:'Sliced Roast Chicken Breast, cubed reduced-fat cheese, cherry tomatoes, cucumber sticks.',
     batch:'Make: 3 min, no cooking',
     steps:['Cube the cheese. Cut cucumber into sticks, halve the tomatoes.','Put the chicken slices, cheese and veg in a pot with a lid. Sprinkle black pepper and smoked paprika on the chicken.','Add a tiny pot of salsa or sweet chilli sauce for dipping. Ice pack in the bag.'],
     p:'120 g chicken + 30 g cheese + veg · ≈280 kcal / 45P',r:'100 g chicken + 30 g cheese + veg · ≈245 kcal / 39P'},
@@ -150,9 +150,6 @@ const TREATS = [
 // buy = combined weekly amount for 5 prepped days. p / r = per-serving split. Product names checked on M&S/Tesco listings, stock varies by store.
 const SHOP = [
   {store:'M&S',cats:[
-    {c:'Ready-to-eat chicken',items:[
-      {id:'ms1',for:'Lunch wraps/sandwiches (Days 1–5) and rest-day chicken snack pots',keep:'Eat in use-by order. Freeze packs for Days 4–5 on the day you buy if the pack says suitable for freezing.',n:'M&S Plain Roasted Chicken Breast Slices 160 g (plain, no sugary glaze)',buy:'12 packs (≈2 kg)',p:'150 g lunch · 120 g snack',r:'125 g lunch · 100 g snack'}
-    ]},
     {c:'Beef burgers',items:[
       {id:'ms3',for:'Beef Burgers (Day 2)',keep:'Fresh: cook within 1–2 days or freeze on the day you buy, defrost overnight in the fridge.',n:'M&S Grill 2 Beef Burgers 3% Fat',buy:'2 packs (4 burgers)',p:'1 pack (2 burgers)',r:'1½ burgers'}
     ]},
@@ -166,6 +163,9 @@ const SHOP = [
   {store:'Tesco',cats:[
     {c:'Chicken (dinners)',items:[
       {id:'t1',for:'Dinners: Chicken & Wedges (Day 1, Day 5), Fajita Tray (Day 3), Tikka Bowl (Day 4)',keep:'Fresh: cook Day 1 portion within a day or two. Freeze the Day 3–5 portions on the day you buy, then defrost in the fridge overnight.',n:'Tesco British chicken breast fillets (family pack)',buy:'1.6 kg',p:'220 g raw / dinner (≈51P)',r:'180 g raw / dinner (≈41P)'}
+    ]},
+    {c:'Cooked chicken slices (lunches and snacks)',items:[
+      {id:'t38',for:'Lunch wraps/sandwiches (Days 1–5), quick lunch and rest-day chicken snack pots',keep:'Eat in use-by order. Freeze the packs for Days 4–5 on the day you buy if the pack says suitable for freezing. Check the label for protein: look for about 18 g or more per 100 g.',n:'Eastman’s Sliced Cooked Chicken 240 g (cheapest). Or Tesco Sliced Roast Chicken 240 g / Tesco Roast Chicken Slices 360 g',buy:'8 packs (≈1.9 kg)',p:'150 g lunch · 120 g snack',r:'125 g lunch · 100 g snack'}
     ]},
     {c:'Dairy',items:[
       {id:'t3',for:'Yoghurt jars, cookie dough oats, snack pots, (Days 1–7)',keep:'0% fat. Keep in the fridge, check the date. Pick the third tub up last.',n:'Tesco 0% Fat Greek Style Yogurt 1 kg (or Fage Total 0% 950 g if you like it thicker)',buy:'3 tubs',p:'100–300 g per use',r:'100–250 g per use'},
