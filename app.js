@@ -10,7 +10,7 @@ const DEF = () => ({user:'paul', tab:'today', foodTab:'meals',
   stock:{creatine:588, whey:30, pre:30, omega:180},
   times:{creatine:'08:00', omega:'13:00', pre:'19:05', whey:'20:30'},
   dose:{paul:2, ryan:2}, notif:false,
-  plan:['m5','m6','m7','m10','m5'], cooked:{}, wlog:{}, coach:{},
+  plan:['m5','m6','m7','m10','m5'], cooked:{}, wlog:{}, coach:{}, bw:{paul:{}, ryan:{}},
   sched:{wake:'07:00', gym:'19:30', dinner:'20:30', bed:'22:30', shopDay:2, start:'2026-12-02', quick:0}});
 function load() {
   const d = DEF();
@@ -134,6 +134,8 @@ function coachItems(u) {
   const g = going(u), T = S.times, P = S.sched, k = u === 'paul' ? 'p' : 'r', di = Math.round(parse(D()) / 864e5);
   const eat = id => `${mealById(id).n} — ${mealById(id)[k]}`;
   const L = [], add = (id, t, title, what, o = {}) => L.push(Object.assign({id, t, title, what}, o));
+  { const ds = Object.keys((S.bw || {})[u] || {}).sort(), last = ds[ds.length - 1];
+    if (!last || last === D() || diffDays(last, D()) >= 7) add('weigh', P.wake, 'Weekly weigh-in', 'Before the water: after the toilet, before food or drink, same scales, minimal clothes. Log it in the History tab.', {bw:true}); }
   add('water', P.wake, 'Wake up. Water first', '500 ml water before coffee or food.');
   add('bfast', T.creatine, 'Breakfast. No skipping', eat(['m1', 'm2'][di % 2]));
   add('creatine', T.creatine, 'Creatine', doseText('creatine', u) + ' with breakfast.', {supp:'creatine'});
@@ -159,6 +161,7 @@ function coachItems(u) {
   return L.map((x, i) => (x.i = i, x)).sort((a, b) => toMin(a.t) - toMin(b.t) || a.i - b.i);
 }
 function itemDone(i, u) {
+  if (i.bw) return !!((S.bw || {})[u] || {})[D()];
   if (i.supp) return isDone(i.supp, u);
   if (i.rec) { const r = (S.rec[D()] || {})[u] || {}; return RECOVERY.every(x => r[x.id]); }
   return !!((S.coach[D()] || {})[u] || {})[i.id];
@@ -382,6 +385,35 @@ function vSupps() {
     <p class="sm dim">Data lives on this phone only. Use this to move it to another device.</p></section></div>`;
 }
 
+function bwCard(u) {
+  const log = (S.bw[u] = S.bw[u] || {}), ds = Object.keys(log).sort(), pts = ds.map(d => ({d, kg:log[d]}));
+  const first = pts[0], last = pts[pts.length - 1], f1 = n => (Math.round(n * 10) / 10).toFixed(1);
+  let chart = '';
+  if (pts.length) {
+    const W = 320, H = 170, L = 38, R = 12, T = 14, B = 26, t0 = parse(first.d), t1 = parse(last.d), span = Math.max(t1 - t0, 1);
+    let lo = Math.min(...pts.map(p => p.kg)), hi = Math.max(...pts.map(p => p.kg)); const pad = Math.max(1, (hi - lo) * .15); lo = Math.floor(lo - pad); hi = Math.ceil(hi + pad);
+    const X = p => pts.length === 1 ? L + (W - L - R) / 2 : L + (parse(p.d) - t0) / span * (W - L - R), Y = kg => T + (hi - kg) / (hi - lo) * (H - T - B);
+    const grid = [hi, (hi + lo) / 2, lo].map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.1)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="rgba(244,244,247,.55)">${f1(v)}</text>`).join('');
+    const line = pts.length > 1 ? `<polyline points="${pts.map(p => X(p) + ',' + Y(p.kg)).join(' ')}" fill="none" stroke="#ff5a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` : '';
+    const dots = pts.map((p, i) => `<circle cx="${X(p)}" cy="${Y(p.kg)}" r="${i === pts.length - 1 ? 5 : 3.5}" fill="${i === pts.length - 1 ? '#ff5a63' : '#ff8a7a'}"/>`).join('');
+    const sd = d => { const x = new Date(parse(d)); return x.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][x.getMonth()]; };
+    const xl = `<text x="${L}" y="${H - 6}" font-size="11" fill="rgba(244,244,247,.55)">${sd(first.d)}</text>` + (pts.length > 1 ? `<text x="${W - R}" y="${H - 6}" text-anchor="end" font-size="11" fill="rgba(244,244,247,.55)">${sd(last.d)}</text>` : '');
+    chart = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Bodyweight over time" style="margin-top:10px">${grid}${line}${dots}${xl}</svg>`;
+  }
+  const ch = pts.length > 1 ? last.kg - first.kg : 0, wks = pts.length > 1 ? diffDays(first.d, last.d) / 7 : 0;
+  const stats = pts.length > 1 ? `<div class="hrow"><span>Start · ${pretty(first.d)}</span><b>${f1(first.kg)} kg</b></div><div class="hrow"><span>Latest · ${pretty(last.d)}</span><b>${f1(last.kg)} kg</b></div><div class="hrow"><span>Total change</span><b>${ch > 0 ? '+' : ''}${f1(ch)} kg</b></div>${wks >= 1 ? `<div class="hrow"><span>Average per week</span><b>${ch / wks > 0 ? '+' : ''}${f1(ch / wks)} kg</b></div>` : ''}` : '';
+  const recent = pts.slice(-6).reverse().map(p => `<div class="hrow"><span>${pretty(p.d)}</span><b>${f1(p.kg)} kg <button class="chip" data-a="bwdel" data-v="${p.d}" aria-label="Delete ${p.d}">✕</button></b></div>`).join('');
+  return `<section class="card glass"><div class="row"><h3>Bodyweight</h3><span class="chip">${NAMES[u]}</span></div>
+    <div class="srow"><span>Weigh-in date</span><input type="date" id="bwDate" value="${D()}" max="${D()}"></div>
+    <div class="srow"><span>Weight (kg)</span><input type="number" inputmode="decimal" step="0.1" min="30" max="250" id="bwKg" placeholder="${last ? f1(last.kg) : 'e.g. 98'}" style="width:110px"></div>
+    <button class="btn" data-a="bwsave">Save weigh-in</button>
+    ${pts.length ? chart : '<p class="sm dim" style="margin-top:10px">No weigh-ins yet. Add today’s and the graph starts here.</p>'}
+    ${pts.length === 1 ? '<p class="sm dim">Add your next weigh-in and the line starts.</p>' : ''}
+    ${stats}
+    ${recent ? '<details><summary class="sm">Recent weigh-ins</summary>' + recent + '</details>' : ''}
+    <p class="sm dim">Every weigh-in is kept on this phone, with no time limit. Weigh in once a week, same day, first thing in the morning. Daily weight jumps around by 1–2 kg with water and food, so the weekly line is what matters.</p></section>`;
+}
+
 function vHist() {
   const u = S.user, h = hist(u), cnt = {upper:0, lower:0, both:0};
   h.forEach(x => cnt[x.type] = (cnt[x.type] || 0) + 1);
@@ -399,7 +431,7 @@ function vHist() {
       ${ids.length ? ids.map(id => `<div class="hrow"><span>${LIB[id].n}</span><b>${sets[id].filter(Boolean).length}/${LIB[id].s}${wl[id] ? ' · ' + wl[id] + ' kg' : ''}</b></div>`).join('') : '<p class="sm dim">No sets logged for this session.</p>'}
     </details>`;
   }).join('');
-  return `<div class="stack"><div class="grid">
+  return `<div class="stack">${bwCard(u)}<div class="grid">
     <section class="card glass"><div class="eyebrow">Total sessions</div><div class="big">${h.length}</div><p class="sm">${h.filter(x => x.date.startsWith(month)).length} this month</p></section>
     <section class="card glass"><div class="eyebrow">By type</div><p class="sm" style="margin-top:6px">Upper ${cnt.upper}<br>Lower ${cnt.lower}<br>Both ${cnt.both}</p></section></div>
     ${prs.length ? `<section class="card glass"><div class="row"><h3>Heaviest logged</h3><span class="chip">${NAMES[u]}</span></div>${prs.map(id => `<div class="hrow"><span>${LIB[id].n}<small>${pretty(pr[id].date)}</small></span><b>${pr[id].kg} kg</b></div>`).join('')}</section>` : ''}
@@ -431,6 +463,10 @@ document.addEventListener('click', async e => {
       break;
     }
     case 'torec': { const el = document.getElementById('recCard'); if (el) el.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    case 'bwsave': { const kg = parseFloat($('#bwKg').value), d = $('#bwDate').value || D();
+      if (isNaN(kg) || kg < 30 || kg > 250) { alert('Enter your weight in kg, e.g. 97.4'); return; }
+      nest(S.bw, u)[d] = Math.round(kg * 10) / 10; break; }
+    case 'bwdel': if (!confirm('Delete the weigh-in for ' + pretty(v) + '?')) return; delete nest(S.bw, u)[v]; break;
     case 'tosh': S.tab = 'food'; S.foodTab = 'shop'; window.scrollTo(0, 0); break;
     case 'rec': { const r = nest(S.rec, D(), S.user); r[v] = !r[v]; break; }
     case 'set': {
