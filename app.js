@@ -36,6 +36,18 @@ const diffDays = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
 const weekKey = s => { const d = parse(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return fmt(d); };
 const pretty = s => parse(s).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
 
+const WHY = [
+  'Lifting weights tells your muscles to grow. The protein you eat tonight is what they rebuild with.',
+  'Every session makes you a little stronger. Strength built now makes everyday life easier for decades.',
+  'Muscle burns more energy than fat, even at rest, so each session makes it easier to stay lean.',
+  'Exercise is one of the most reliable mood boosters there is. Most people feel calmer and sharper after training.',
+  'Training improves your sleep, and sleep is when most of your muscle repair happens.',
+  'Strength training builds stronger bones and joints as well as bigger muscles.',
+  'Regular exercise strengthens your heart and lowers blood pressure over time.',
+  'Showing up on a day you didn’t feel like it is what builds the habit. Consistency beats any single great workout.',
+  'Training helps your body handle carbs better, which helps keep your waist down.',
+  'You’re one session closer to the goal. Results come from stacking ordinary days like this one.'
+];
 // ---------- Gym logic ----------
 const going = (u = S.user) => !!(S.gym[D()] && S.gym[D()][u]);
 function hist(u) {
@@ -265,16 +277,22 @@ function vToday() {
   ${alerts}
   ${shopBanner()}
   ${nextCard(cs, u)}
-  <section class="card glass">
-    <div class="eyebrow">${g ? 'Today’s session' : 'Next suggestion'}</div>
+  ${g ? (() => { const st = (S.sets[D()] || {})[u] || {}, n = Object.values(st).reduce((x, a) => x + (Array.isArray(a) ? a.filter(Boolean).length : 0), 0);
+    return `<section class="card glass span2">
+    <div class="eyebrow">Today’s session · ${type[0].toUpperCase() + type.slice(1)}${n ? ' · ' + n + ' sets logged' : ''}</div>
+    <h2>Well done on going to the gym today, ${NAMES[u]} 💪</h2>
+    <p class="sm"><b>Why it matters:</b> ${WHY[Math.round(parse(D()) / 864e5) % WHY.length]}</p>
+    <button class="btn" data-a="opengym">Open workout →</button></section>`; })()
+  : `<section class="card glass">
+    <div class="eyebrow">Next suggestion</div>
     <div class="big coral">${type[0].toUpperCase() + type.slice(1)}</div>
     <p class="sm">${sg.why}</p>
-    ${g ? `<button class="btn" data-a="opengym">Open workout →</button>` : `<button class="btn ghost" data-a="going">Log gym session</button>`}
-  </section>
+    <button class="btn ghost" data-a="going">Log gym session</button>
+  </section>`}
   <section class="card glass">
     <div class="eyebrow">Gym streak</div>
     <div class="big">${streak(u)}<small> wk</small></div>
-    <p class="sm">${wk} this week · ${last ? 'last ' + pretty(last.date) : 'no sessions yet'}</p>
+    <p class="sm">${wk} this week · ${last ? 'last ' + pretty(last.date) : (g ? 'first session today' : 'no sessions yet')}</p>
   </section>
   <section class="card glass span2">
     <div class="row"><h3>${g ? 'Gym day' : 'Rest day'} guidance</h3><span class="chip">${tg.kcal} kcal</span></div>
