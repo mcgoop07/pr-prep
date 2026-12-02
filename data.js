@@ -109,7 +109,7 @@ const MEALS = [
   {id:'m6',slot:'Dinner',n:'Air-Fryer Beef Burgers & Sweet Potato Fries',how:'Air fryer only',
     d:'M&S Grill Beef Burgers 3% Fat, Tesco Sweet Potato Oven Chips, wholemeal bun, salad.',
     batch:'Cook for two: 2 packs M&S Grill 2 Beef Burgers 3% Fat (4 burgers), 350 g Tesco Sweet Potato Oven Chips, 2 buns',
-    steps:['Season both sides of each burger with a pinch of salt, black pepper and ½ tsp smoked paprika. Don’t squash them down (squashing squeezes the juice out).','Air fryer 200°C. Sweet potato fries from frozen for 4 min first.','Add the burgers (3% fat is lean, so no oil needed). Cook 10–12 min, flip halfway, until no pink and 75°C inside. Don’t overcook or they go dry. Rest 2 min.','Shake the fries once. Toast the buns for the last 2 min.','Build: bun, burger sauce (1 tbsp ketchup + 1 tbsp Hellmann’s Light mayo + 1 tsp mustard), gherkin slices, lettuce, tomato. The sauce and gherkins are what keep it juicy.','Paul: 2 burgers. Ryan: 1½ (cut one in half). Check the pack weight.'],
+    steps:['Season both sides of each burger with a pinch of salt, black pepper and ½ tsp smoked paprika. Don’t squash them down (squashing squeezes the juice out).','Air fryer 200°C. Sweet potato fries from frozen for 4 min first.','Add the burgers (3% fat is lean, so no oil needed). Cook 10–12 min, flip halfway, until no pink and 75°C inside. Don’t overcook or they go dry. Rest 2 min.','Shake the fries once. Toast the buns for the last 2 min.','Build: bun, burger sauce (1 tbsp ketchup + 1 tbsp Hellmann’s Light mayo + 1 tsp BBQ sauce), lettuce, sliced tomato. A slice of reduced-fat cheese on top for the last minute is optional. The sauce is what keeps it juicy.','Paul: 2 burgers. Ryan: 1½ (cut one in half). Check the pack weight.'],
     p:'1 pack (2 burgers, ≈225 g) + bun + 200 g fries + salad · ≈700 kcal / 58P',r:'1½ burgers (≈170 g) + bun + 150 g fries + salad · ≈580 kcal / 46P'},
   {id:'m7',slot:'Dinner',n:'Air-Fryer Chicken Fajita Tray',how:'Air fryer only',
     d:'Chicken strips with frozen peppers & onions, Schwartz Fajita Seasoning, wraps, light cheese, salsa.',
@@ -184,8 +184,7 @@ const SHOP = [
     {c:'Flavour & sauces (keeps meals from being dry)',items:[
       {id:'t32',for:'Dipping sauce for chicken (Day 1, 5), lunch wrap/sandwich mixes, snack pots',keep:'Fridge once opened.',n:'Nando’s Peri-Peri Sauce, Lemon & Herb (125 g) or Medium',buy:'1 bottle',p:'1 tsp–1 tbsp',r:'1 tsp–1 tbsp'},
       {id:'t33',for:'Lunch wrap/sandwich mix, quick lunch and snack dip',keep:'Long date.',n:'Thai sweet chilli sauce (Tesco or Blue Dragon)',buy:'1 bottle',p:'1 tsp',r:'1 tsp'},
-      {id:'t34',for:'Beef Burgers (Day 2)',keep:'Fridge once opened.',n:'Sliced gherkins + American yellow mustard',buy:'1 jar + 1 bottle',p:'3–4 slices, 1 tsp',r:'3–4 slices, 1 tsp'},
-      {id:'t35',for:'Burgers (Day 2) and burger seasoning, chicken snack pot',keep:'Long date.',n:'Schwartz Smoked Paprika',buy:'1 jar',p:'½ tsp',r:'½ tsp'},
+            {id:'t35',for:'Burgers (Day 2) and burger seasoning, chicken snack pot',keep:'Long date.',n:'Schwartz Smoked Paprika',buy:'1 jar',p:'½ tsp',r:'½ tsp'},
       {id:'t36',for:'Fajita Tray (Day 3), tikka bowl (Day 4), chicken (Day 1, 5)',keep:'Keeps about a week in the fridge.',n:'Lemons',buy:'3',p:'A squeeze',r:'A squeeze'},
       {id:'t37',for:'Wraps, sandwiches, burgers, fajitas (Days 1–5)',keep:'Fridge, 5–6 days.',n:'Little Gem or iceberg lettuce',buy:'2',p:'Free portion',r:'Free portion'}
     ]},
