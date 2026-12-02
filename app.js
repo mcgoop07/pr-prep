@@ -10,7 +10,7 @@ const DEF = () => ({user:'paul', tab:'today', foodTab:'meals',
   stock:{creatine:588, whey:30, pre:30, omega:180},
   times:{creatine:'08:00', omega:'13:00', pre:'19:05', whey:'20:30'},
   dose:{paul:2, ryan:2}, notif:false,
-  plan:['m5','m6','m7','m10','m5'], cooked:{}, wlog:{}, coach:{}, bw:{paul:{}, ryan:{}}, cardio:{},
+  plan:['m5','m6','m7','m10','m5'], cooked:{}, wlog:{}, coach:{}, bw:{paul:{}, ryan:{}}, cardio:{}, steps:{},
   sched:{wake:'07:00', gym:'19:30', dinner:'20:30', bed:'22:30', shopDay:2, start:'2026-12-02', quick:0}});
 function load() {
   const d = DEF();
@@ -49,6 +49,8 @@ const WHY = [
   'You’re one session closer to the goal. Results come from stacking ordinary days like this one.'
 ];
 const CARDIO = ['run5', 'wk3', 'warm'];
+const STEP_GOAL = 8000;
+const stepsOn = (d, u) => ((S.steps || {})[d] || {})[u] || 0;
 const speed = c => c && c.min > 0 && c.km > 0 ? (Math.round(c.km / (c.min / 60) * 10) / 10).toFixed(1) : '';
 const cardioText = c => [c.min ? c.min + ' min' : '', c.km ? c.km + ' km' : '', speed(c) ? speed(c) + ' km/h' : ''].filter(Boolean).join(' · ');
 const cardioLog = u => Object.keys(S.cardio || {}).filter(d => S.cardio[d][u] && (S.cardio[d][u].min || S.cardio[d][u].km)).sort().map(d => ({d, c:S.cardio[d][u]}));
@@ -170,7 +172,8 @@ function coachItems(u) {
   }
   if (!g) add('dinner', P.dinner, 'Dinner. Ryan cooks', eat(dinnerId()) + '. Clear the plate, no seconds.');
   if (g) add('treat', addM(T.whey, 80), 'Treat slot', 'One treat from the Food tab’s list. Then stop.', {opt:1});
-  add('steps', '21:00', 'Steps', '8,000+ today. Short? Walk now.');
+  { const n = stepsOn(D(), u), left = STEP_GOAL - n;
+    add('steps', '21:00', 'Steps', !n ? 'Goal 8,000+. Enter today’s count from your phone’s Health app.' : left > 0 ? `${n.toLocaleString('en-GB')} so far, ${left.toLocaleString('en-GB')} to go. Walk now.` : `${n.toLocaleString('en-GB')} steps. Goal hit.`, {stepsItem:true}); }
   { const tm = new Date(); tm.setDate(tm.getDate() + 1); const dm = dayMeals(fmt(tm));
     add('prep', g ? addM(T.whey, 70) : addM(P.dinner, 15), 'Prep tomorrow (5 min)', `Make: ${dm.b.n}. Pack: ${dm.l.n} + ${dm.s.n}. Steps are in the Food tab.`); }
   if (S.sched.shopDay === (new Date().getDay() + 1) % 7) add('shopcheck', '18:00', 'Shopping list check', 'Shop day is tomorrow. Open Food > Shopping and know what you’re buying.');
@@ -178,6 +181,7 @@ function coachItems(u) {
   return L.map((x, i) => (x.i = i, x)).sort((a, b) => toMin(a.t) - toMin(b.t) || a.i - b.i);
 }
 function itemDone(i, u) {
+  if (i.stepsItem) return stepsOn(D(), u) >= STEP_GOAL;
   if (i.bw) return !!((S.bw || {})[u] || {})[D()];
   if (i.supp) return isDone(i.supp, u);
   if (i.rec) { const r = (S.rec[D()] || {})[u] || {}; return RECOVERY.every(x => r[x.id]); }
@@ -185,6 +189,9 @@ function itemDone(i, u) {
 }
 function orderRow(i, u, nm, nextId) {
   const done = itemDone(i, u), late = !done && !i.opt && toMin(i.t) < nm;
+  if (i.stepsItem) return `<div class="item order ${done ? 'done' : ''} ${late ? 'late' : ''} ${i.id === nextId ? 'nxt' : ''}"><span class="otime">${i.t}</span>
+    <span class="grow"><b>${i.title}</b><small>${i.what}</small></span>
+    <input type="number" inputmode="numeric" min="0" max="100000" step="1" placeholder="steps" value="${stepsOn(D(), u) || ''}" data-st="${u}" aria-label="Steps today" style="width:96px;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--txt);padding:0 10px;font-size:16px"></div>`;
   const act = i.supp ? `data-a="supp" data-v="${i.supp}" data-u="${u}"` : i.rec ? 'data-a="torec"' : `data-a="coach" data-v="${i.id}" data-u="${u}"`;
   return `<button class="item order ${done ? 'done' : ''} ${late ? 'late' : ''} ${i.id === nextId ? 'nxt' : ''}" ${act}><span class="otime">${i.t}</span>
     <span class="grow"><b>${i.title}</b>${i.opt ? ' <em class="tag">Optional</em>' : ''}<small>${i.what}</small></span><span class="tick"></span></button>`;
@@ -446,6 +453,18 @@ function bwCard(u) {
     <p class="sm dim">Every weigh-in is kept on this phone, with no time limit. Weigh in once a week, same day, first thing in the morning. Daily weight jumps around by 1–2 kg with water and food, so the weekly line is what matters.</p></section>`;
 }
 
+function stepsCard(u) {
+  const L = Object.keys(S.steps || {}).filter(d => S.steps[d][u]).sort().map(d => ({d, n:S.steps[d][u]}));
+  if (!L.length) return '';
+  const f = n => n.toLocaleString('en-GB'), wk = L.filter(x => diffDays(x.d, D()) < 7), avg = Math.round(wk.reduce((a, x) => a + x.n, 0) / Math.max(wk.length, 1));
+  const best = L.slice().sort((a, b) => b.n - a.n)[0], hit = L.filter(x => x.n >= STEP_GOAL).length;
+  return `<section class="card glass"><div class="row"><h3>Steps</h3><span class="chip">${NAMES[u]}</span></div>
+    ${wk.length ? `<div class="hrow"><span>Last 7 days average</span><b>${f(avg)}</b></div>` : ''}
+    <div class="hrow"><span>Days at 8,000+</span><b>${hit} of ${L.length}</b></div>
+    <div class="hrow"><span>Best day<small>${pretty(best.d)}</small></span><b>${f(best.n)}</b></div>
+    <details><summary class="sm">Recent days</summary>${L.slice(-10).reverse().map(x => `<div class="hrow"><span>${pretty(x.d)}</span><b>${f(x.n)}${x.n >= STEP_GOAL ? ' ✓' : ''}</b></div>`).join('')}</details></section>`;
+}
+
 function cardioCard(u) {
   const L = cardioLog(u);
   if (!L.length) return '';
@@ -478,7 +497,7 @@ function vHist() {
       ${ids.length ? ids.map(id => `<div class="hrow"><span>${LIB[id].n}</span><b>${sets[id].filter(Boolean).length}/${LIB[id].s}${wl[id] ? ' · ' + wl[id] + ' kg' : ''}</b></div>`).join('') : '<p class="sm dim">No sets logged for this session.</p>'}
     </details>`;
   }).join('');
-  return `<div class="stack">${bwCard(u)}${cardioCard(u)}<div class="grid">
+  return `<div class="stack">${bwCard(u)}${stepsCard(u)}${cardioCard(u)}<div class="grid">
     <section class="card glass"><div class="eyebrow">Total sessions</div><div class="big">${h.length}</div><p class="sm">${h.filter(x => x.date.startsWith(month)).length} this month</p></section>
     <section class="card glass"><div class="eyebrow">By type</div><p class="sm" style="margin-top:6px">Upper ${cnt.upper}<br>Lower ${cnt.lower}<br>Both ${cnt.both}</p></section></div>
     ${prs.length ? `<section class="card glass"><div class="row"><h3>Heaviest logged</h3><span class="chip">${NAMES[u]}</span></div>${prs.map(id => `<div class="hrow"><span>${LIB[id].n}<small>${pretty(pr[id].date)}</small></span><b>${pr[id].kg} kg</b></div>`).join('')}</section>` : ''}
@@ -555,6 +574,10 @@ document.addEventListener('change', e => {
     save();
   } else if (t.dataset.s) { S.sched[t.dataset.s] = (t.dataset.s === 'shopDay' || t.dataset.s === 'quick') ? +t.value : (t.value || S.sched[t.dataset.s]);
     if (t.dataset.s === 'gym' && t.value) { S.times.pre = addM(t.value, -25); S.times.whey = addM(t.value, 60); }
+    save(); render();
+  } else if (t.dataset.st) {
+    const v = parseInt(t.value, 10), o = nest(S.steps, D());
+    if (isNaN(v) || v <= 0) delete o[t.dataset.st]; else o[t.dataset.st] = Math.min(v, 100000);
     save(); render();
   } else if (t.dataset.c) {
     const c = nest(S.cardio, D(), S.user), v = parseFloat(t.value);
