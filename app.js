@@ -11,7 +11,7 @@ const DEF = () => ({user:'paul', tab:'today', foodTab:'meals',
   times:{creatine:'08:00', omega:'13:00', pre:'19:05', whey:'20:30'},
   dose:{paul:2, ryan:2}, notif:false,
   plan:['m5','m6','m7','m10','m5'], cooked:{}, wlog:{}, coach:{},
-  sched:{wake:'07:00', gym:'19:30', dinner:'20:30', bed:'22:30', shopDay:2, start:'2026-12-02'}});
+  sched:{wake:'07:00', gym:'19:30', dinner:'20:30', bed:'22:30', shopDay:2, start:'2026-12-02', quick:0}});
 function load() {
   const d = DEF();
   try {
@@ -128,7 +128,8 @@ function dinnerId() {
   if (!c.dinnerId) { const i = S.plan.findIndex((_, k) => !S.cooked[k]); c.dinnerId = S.plan[i < 0 ? 0 : i]; c.dinnerIdx = i < 0 ? 0 : i; save(); }
   return c.dinnerId;
 }
-const dayMeals = ds => { const di = Math.round(parse(ds) / 864e5); return {b:mealById(['m1', 'm2'][di % 2]), l:mealById(['m3', 'm4'][di % 2]), s:mealById('m9')}; };
+const lunchId = di => S.sched.quick ? 'm11' : ['m3', 'm4'][di % 2];
+const dayMeals = ds => { const di = Math.round(parse(ds) / 864e5); return {b:mealById(['m1', 'm2'][di % 2]), l:mealById(lunchId(di)), s:mealById('m9')}; };
 function coachItems(u) {
   const g = going(u), T = S.times, P = S.sched, k = u === 'paul' ? 'p' : 'r', di = Math.round(parse(D()) / 864e5);
   const eat = id => `${mealById(id).n} — ${mealById(id)[k]}`;
@@ -137,7 +138,7 @@ function coachItems(u) {
   add('bfast', T.creatine, 'Breakfast. No skipping', eat(['m1', 'm2'][di % 2]));
   add('creatine', T.creatine, 'Creatine', doseText('creatine', u) + ' with breakfast.', {supp:'creatine'});
   add('snackam', addM(T.omega, -120), 'Mid-morning snack', eat('m9'));
-  add('lunch', T.omega, 'Lunch. Eat all of it', eat(['m3', 'm4'][di % 2]));
+  add('lunch', T.omega, 'Lunch. Eat all of it', eat(lunchId(di)));
   add('omega', T.omega, 'Omega-3', doseText('omega', u) + ' with lunch (needs the fat).', {supp:'omega'});
   add('water2', addM(T.omega, 150), 'Water check', 'You should be at 1.5 L by now. Finish 2.5–3 L before bed.');
   if (g) add('dinner', addM(T.pre, -95), 'Dinner. Eat before the gym', eat(dinnerId()) + '. This is your dinner today. Clear the plate.');
@@ -225,6 +226,7 @@ function settingsCard() {
     <div class="srow"><span>Gym start</span><input type="time" data-s="gym" value="${P.gym}"></div>
     <div class="srow"><span>Dinner (rest days)</span><input type="time" data-s="dinner" value="${P.dinner}"></div>
     <div class="srow"><span>Lights out</span><input type="time" data-s="bed" value="${P.bed}"></div>
+    <div class="srow"><span>Quick lunches (bar + chicken)</span><select data-s="quick"><option value="0" ${!P.quick ? 'selected' : ''}>Off: wraps/sandwiches</option><option value="1" ${P.quick ? 'selected' : ''}>On: no-prep lunch</option></select></div>
     <div class="srow"><span>Shop day</span><select data-s="shopDay">${days.map((d, i) => `<option value="${i}" ${P.shopDay === i ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
     <p class="sm dim">Breakfast, lunch and pre-workout times follow your Supps tab times. You’ll get a shop reminder the day before and on the day.</p></section>`;
 }
@@ -468,7 +470,7 @@ document.addEventListener('change', e => {
     const w = nest(S.w, S.user);
     if (isNaN(v)) { delete w[t.dataset.w]; delete nest(S.wlog, D(), S.user)[t.dataset.w]; } else { w[t.dataset.w] = {kg:v, date:D()}; nest(S.wlog, D(), S.user)[t.dataset.w] = v; }
     save();
-  } else if (t.dataset.s) { S.sched[t.dataset.s] = t.dataset.s === 'shopDay' ? +t.value : (t.value || S.sched[t.dataset.s]);
+  } else if (t.dataset.s) { S.sched[t.dataset.s] = (t.dataset.s === 'shopDay' || t.dataset.s === 'quick') ? +t.value : (t.value || S.sched[t.dataset.s]);
     if (t.dataset.s === 'gym' && t.value) { S.times.pre = addM(t.value, -25); S.times.whey = addM(t.value, 60); }
     save(); render();
   } else if (t.dataset.t) { S.times[t.dataset.t] = t.value || S.times[t.dataset.t]; save(); }
