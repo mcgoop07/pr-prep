@@ -175,7 +175,7 @@ function coachItems(u) {
   { const n = stepsOn(D(), u), left = STEP_GOAL - n;
     add('steps', '21:00', 'Steps', !n ? 'Goal 8,000+. Enter today’s count from your phone’s Health app.' : left > 0 ? `${n.toLocaleString('en-GB')} so far, ${left.toLocaleString('en-GB')} to go. Walk now.` : `${n.toLocaleString('en-GB')} steps. Goal hit.`, {stepsItem:true}); }
   { const tm = new Date(); tm.setDate(tm.getDate() + 1); const dm = dayMeals(fmt(tm));
-    add('prep', g ? addM(T.whey, 70) : addM(P.dinner, 15), 'Prep tomorrow (5 min)', `Make: ${dm.b.n}. Pack: ${dm.l.n} + ${dm.s.n}. Steps are in the Food tab.`); }
+    add('prep', g ? addM(T.whey, 70) : addM(P.dinner, 15), `Prep tomorrow (${dm.l.cook ? '15' : '5'} min)`, dm.l.cook ? `Make: ${dm.b.n} and cook the omelettes for ${dm.l.n} (hob 4–5 min each). Pack: ${dm.s.n}. Steps are in the Food tab.` : `Make: ${dm.b.n}. Pack: ${dm.l.n} + ${dm.s.n}. Steps are in the Food tab.`); }
   if (S.sched.shopDay === (new Date().getDay() + 1) % 7) add('shopcheck', '18:00', 'Shopping list check', 'Shop day is tomorrow. Open Food > Shopping and know what you’re buying.');
   add('bed', P.bed, 'Lights out', '7.5–8 hours. Phone down 30 minutes before.');
   return L.map((x, i) => (x.i = i, x)).sort((a, b) => toMin(a.t) - toMin(b.t) || a.i - b.i);

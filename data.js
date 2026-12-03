@@ -91,16 +91,16 @@ const MEALS = [
     batch:'Make the night before (3 min): 1 jar each, fridge overnight',
     steps:['Jar: oats, semi-skimmed milk, 1 scoop Impact Whey Isolate Vanilla, 100 g Greek yoghurt.','Add ½ tsp vanilla extract, 1 tsp honey and a pinch of salt. Stir well, lid on, fridge.','Chocolate chips go on top in the morning (or stir in the night before for “cookie dough”).','Swap-ins if you want variety: ½ tsp cinnamon, 1 tsp cocoa powder, extra honey. Semi-skimmed cow’s milk is fine.'],
     p:'70 g oats, 200 ml semi-skimmed milk, 1 scoop whey, 100 g yoghurt, 15 g milk choc chips, 1 tsp honey · ≈610 kcal / 49P',r:'60 g oats, 150 ml semi-skimmed milk, 1 scoop whey, 100 g yoghurt, 10 g milk choc chips, 1 tsp honey · ≈520 kcal / 46P'},
-  {id:'m3',slot:'Lunch',n:'Chicken Salad Wraps',how:'Nothing to cook · eat cold at work',
-    d:'Wholemeal wraps, Sliced Roast Chicken Breast, Hellmann’s Light Mayonnaise, cherry tomatoes and cucumber. Build in the morning or the night before.',
-    batch:'Make: 5 min, no cooking',
-    steps:['Tear the chicken into a bowl. Stir in 1 tbsp Hellmann’s Light mayo plus ONE flavour: 1 tsp Thai sweet chilli sauce, or 1 tsp Nando’s peri-peri sauce, or 1 tsp BBQ sauce, plus black pepper. Never plain chicken, that’s what makes it dry.','Lay the wrap flat. Add shredded lettuce, the flavoured chicken, sliced cucumber and halved cherry tomatoes.','Roll tight, wrap in cling film or foil, and put it in a bag with an ice pack.'],
-    p:'2 wraps + 150 g chicken (just under 1 pack) + 1 tbsp light mayo + salad · ≈540 kcal / 56P',r:'2 wraps + 125 g chicken + 1 tbsp light mayo + salad · ≈500 kcal / 49P'},
-  {id:'m4',slot:'Lunch',n:'Chicken Salad Sandwich',how:'Nothing to cook · eat cold at work',
-    d:'Wholemeal bread, Sliced Roast Chicken Breast, Hellmann’s Light Mayonnaise, cucumber and tomato.',
-    batch:'Make: 5 min, no cooking',
-    steps:['Tear the chicken into a bowl. Stir in 1 tbsp Hellmann’s Light mayo plus ONE flavour: 1 tsp Thai sweet chilli sauce, or 1 tsp Nando’s peri-peri sauce, or 1 tsp BBQ sauce, plus black pepper.','Spread it on the bread with lettuce, cucumber and tomato.','Close, wrap in cling film or foil, bag with an ice pack.'],
-    p:'3 slices bread + 150 g chicken + 1 tbsp light mayo + salad · ≈550 kcal / 58P',r:'2 slices bread + 125 g chicken + 1 tbsp light mayo + salad · ≈420 kcal / 47P'},
+  {id:'m3',slot:'Lunch',n:'Cold Omelette Wraps',cook:1,how:'Cook the night before (8–10 min) · eat cold at work, no microwave needed',
+    d:'Fluffy omelette made with whole eggs + liquid egg whites and reduced-fat cheese, rolled in wholemeal wraps with salsa or sweet chilli, tomato and lettuce. Tastes great cold.',
+    batch:'Make for both the night before: 5 eggs + 300 g Two Chicks egg whites + 50 g grated cheese. Makes 2 omelettes (or make 2 days at once, keeps 2 days in the fridge)',
+    steps:['Whisk in a jug: Paul’s 3 eggs + 150 g egg whites, Ryan’s 2 eggs + 150 g egg whites (do them one after the other). Add salt, black pepper and a pinch of smoked paprika.','Hob: non-stick frying pan on medium, a few sprays of cooking spray. Pour in, let it set 2–3 min, pull the edges in, sprinkle the cheese, fold, 1 more min. Take it off while the middle is just set: overcooked eggs go rubbery and dry.','Or air fryer: pour into a small greased cake tin or silicone dish, 160°C for 10–12 min until just set.','Cool on a plate for 10 min, then cut in half. Lay 2 wraps flat, spread 1 tbsp salsa or 1 tsp Thai sweet chilli on each, add lettuce and sliced tomato, then half the omelette on each. Roll tight.','Wrap in foil, fridge overnight, ice pack in the bag. Eat cold.'],
+    p:'3 eggs + 150 g egg whites + 30 g cheese + 2 wraps + salsa · ≈640 kcal / 53P (estimate)',r:'2 eggs + 150 g egg whites + 20 g cheese + 2 wraps + salsa · ≈550 kcal / 44P (estimate)'},
+  {id:'m4',slot:'Lunch',n:'Omelette & Cheese Sandwich',cook:1,how:'Cook the night before (8–10 min) · eat cold at work',
+    d:'The same egg + egg white omelette, cut into squares, in wholemeal bread with light mayo, tomato and lettuce.',
+    batch:'Make for both the night before: same omelettes as the wraps (5 eggs + 300 g egg whites + 50 g cheese)',
+    steps:['Make the omelettes exactly as for the Omelette Wraps (hob 4–5 min, or air fryer 160°C 10–12 min). Don’t overcook.','Cool 10 min, then fold or cut each omelette to fit the bread.','Spread 1 tbsp Hellmann’s Light mayo on the bread, add the omelette, sliced tomato, lettuce and black pepper. 1 tsp sweet chilli or ketchup if you want it sweeter.','Wrap in foil or cling film, fridge overnight, ice pack in the bag.'],
+    p:'3 eggs + 150 g egg whites + 30 g cheese + 3 slices bread + 1 tbsp light mayo · ≈680 kcal / 54P (estimate)',r:'2 eggs + 150 g egg whites + 20 g cheese + 2 slices bread + 1 tbsp light mayo · ≈520 kcal / 41P (estimate)'},
   {id:'m5',slot:'Dinner',n:'Air-Fryer Chicken & Wedges',how:'Air fryer only (+ microwave for broccoli)',
     d:'Nando’s Lemon & Herb marinated chicken strips with McCain Lightly Spiced Wedges and broccoli.',
     batch:'Cook for two: 400 g raw chicken breast, 2 tbsp (30 g) Nando’s Peri-Peri Lemon & Herb Quick Marinade, 550 g McCain Lightly Spiced Potato Wedges, 300 g frozen broccoli',
@@ -165,12 +165,15 @@ const SHOP = [
       {id:'t1',for:'Dinners: Chicken & Wedges (Day 1, Day 5), Fajita Tray (Day 3), Tikka Bowl (Day 4)',keep:'Fresh: cook Day 1 portion within a day or two. Freeze the Day 3–5 portions on the day you buy, then defrost in the fridge overnight.',n:'Tesco British chicken breast fillets (family pack)',buy:'1.6 kg',p:'220 g raw / dinner (≈51P)',r:'180 g raw / dinner (≈41P)'}
     ]},
     {c:'Cooked chicken slices (lunches and snacks)',items:[
-      {id:'t38',for:'Lunch wraps/sandwiches (Days 1–5), quick lunch and rest-day chicken snack pots',keep:'Eat in use-by order. Freeze the packs for Days 4–5 on the day you buy if the pack says suitable for freezing. Check the label for protein: look for about 18 g or more per 100 g.',n:'Eastman’s Sliced Cooked Chicken 240 g (cheapest). Or Tesco Sliced Roast Chicken 240 g / Tesco Roast Chicken Slices 360 g',buy:'8 packs (≈1.9 kg)',p:'150 g lunch · 120 g snack',r:'125 g lunch · 100 g snack'}
+      {id:'t38',for:'Quick lunch (if you switch it on) and rest-day chicken & cheese snack pots',keep:'Eat in use-by order. Freeze the packs for Days 4–5 on the day you buy if the pack says suitable for freezing. Check the label for protein: look for about 18 g or more per 100 g.',n:'Eastman’s Sliced Cooked Chicken 240 g (cheapest). Or Tesco Sliced Roast Chicken 240 g / Tesco Roast Chicken Slices 360 g',buy:'2 packs (more only if you use quick lunches)',p:'150 g lunch · 120 g snack',r:'125 g lunch · 100 g snack'}
     ]},
     {c:'Dairy',items:[
       {id:'t3',for:'Yoghurt jars, cookie dough oats, snack pots, (Days 1–7)',keep:'0% fat. Keep in the fridge, check the date. Pick the third tub up last.',n:'Tesco 0% Fat Greek Style Yogurt 1 kg (or Fage Total 0% 950 g if you like it thicker)',buy:'3 tubs',p:'100–300 g per use',r:'100–250 g per use'},
+      {id:'t39',for:'Omelette lunches (Days 1–5)',keep:'Fridge. Check the date. Eggs keep about 3 weeks.',n:'Tesco Large Free Range Eggs (15 pack)',buy:'2 packs (25 eggs)',p:'3 eggs / lunch',r:'2 eggs / lunch'},
+      {id:'t40',for:'Omelette lunches (Days 1–5): adds lots of protein, no fat',keep:'Fridge. Once opened, use within about 3 days (check the carton), so open one at a time.',n:'Two Chicks Liquid Egg Whites 500 g',buy:'3 cartons',p:'150 g / lunch',r:'150 g / lunch'},
+      {id:'t41',for:'Omelette wraps (salsa) and sandwiches',keep:'Fridge once opened.',n:'Tesco chunky salsa (2nd jar)',buy:'1 extra jar',p:'1 tbsp',r:'1 tbsp'},
       {id:'t13',for:'Cookie dough overnight oats (alternate mornings)',keep:'Semi-skimmed cow’s milk is fine. Check the date, about a week once opened.',n:'Tesco Semi-Skimmed Milk 4 pints',buy:'1',p:'200 ml per jar',r:'150 ml per jar'},
-      {id:'t5',for:'Fajita Tray (Day 3) and chicken & cheese snack pots',keep:'Seal the bag after opening.',n:'Tesco reduced-fat Cheddar (grated or block)',buy:'1 × 250 g',p:'30 g',r:'30 g'}
+      {id:'t5',for:'Omelette lunches (Days 1–5), Fajita Tray (Day 3), snack pots',keep:'Seal the bag after opening.',n:'Tesco reduced-fat Cheddar (grated is easiest for omelettes)',buy:'2 × 250 g',p:'30 g',r:'30 g'}
     ]},
     {c:'Breakfast',items:[
       {id:'t14',for:'Cookie dough overnight oats (alternate mornings)',keep:'Long date. No rush.',n:'Tesco Porridge Oats 1 kg',buy:'1 bag',p:'70 g',r:'60 g'},
